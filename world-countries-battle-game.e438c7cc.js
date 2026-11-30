@@ -4319,7 +4319,7 @@ class Player {
                 this.opponentPlayer.openUserHintSelectionWindow = false;
                 this.countriesNumberField.textContent = this.opponentPlayer.countryCodes.length;
                 this.gameMessageField.textContent = `\u{2139}\u{FE0F} ${(0, _uaJs.localization)[_modelJs.worldCountries.language]["Computer is guessing your country..."]}`;
-                await this.sleep(300);
+                await this.sleep(200);
                 if (this.countriesToGuess.length !== 0) {
                     countryIndex = (0, _helpersJs.getRandomInt)(0, this.countriesToGuess.length - 1);
                     countryCode = this.countriesToGuess[countryIndex];
@@ -7209,7 +7209,7 @@ var _sfxJs = require("./sfx.js");
 var _configJs = require("./config.js");
 var _modelJs = require("./model.js");
 var _chatJs = require("./chat.js");
-function preloadBoundsTiles(map, bounds, timeoutMs = 500) {
+function preloadBoundsTiles(map, bounds, timeoutMs = 700) {
     try {
         let layer;
         map.eachLayer((l)=>{
@@ -8353,6 +8353,7 @@ class gameRulesView {
     _gameRulesRandomCountriesSelectionDescription = document.querySelector(".game-rules-random-country-selection-description");
     _gameRulesUndoCountriesSelectionDescription = document.querySelector(".game-rules-undo-country-selection-description");
     _gameRulesClearCountriesSelectionDescription = document.querySelector(".game-rules-clear-country-selection-description");
+    _gameRulesSoundToggleDescription = document.querySelector(".game-rules-sound-toggle-description");
     _gameRulesBonusCountriesDescription = document.querySelector(".game-rules-bonus-countries-rules");
     _gameRulesTipsCountriesDescription = document.querySelector(".game-rules-tips-countries-rules");
     _gameVideos = document.querySelector(".game-rules-videos");
@@ -8400,6 +8401,7 @@ class gameRulesView {
         this._gameRulesRandomCountriesSelectionDescription.textContent = `${(0, _uaJs.localization)[_modelJs.worldCountries.language]["To select alliances of countries randomly, click"]}`;
         this._gameRulesUndoCountriesSelectionDescription.textContent = `${(0, _uaJs.localization)[_modelJs.worldCountries.language]["To clear the last selected country alliance, click"]}`;
         this._gameRulesClearCountriesSelectionDescription.textContent = `${(0, _uaJs.localization)[_modelJs.worldCountries.language]["To clear selected country alliances, click"]}`;
+        this._gameRulesSoundToggleDescription.textContent = `${(0, _uaJs.localization)[_modelJs.worldCountries.language]["To turn sound effects on/off, click"]}`;
         this._gameRulesNameHeading.textContent = `\u{1F4DD} ${(0, _uaJs.localization)[_modelJs.worldCountries.language]["Game Rules"]}`;
         this._gameRulesFourCountriesAllianceDescription.textContent = `${(0, _uaJs.localization)[_modelJs.worldCountries.language]["Choose two alliances of countries that include four countries on the world map."]}`;
         this._gameRulesThreeCountriesAllianceDescription.textContent = `${(0, _uaJs.localization)[_modelJs.worldCountries.language]["Choose two alliances of countries that include three countries on the world map."]}`;
