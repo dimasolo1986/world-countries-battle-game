@@ -628,6 +628,8 @@ export const localization = {
       "Щоб випадковим чином вибрати альянси країн, натисніть",
     "To clear selected country alliances, click":
       "Щоб очистити вибрані альянси країн, натисніть",
+    "To turn sound effects on/off, click":
+      "Щоб увімкнути/вимкнути звукові ефекти, натисніть",
     "To clear the last selected country alliance, click":
       "Щоб очистити останній вибраний альянс країн, натисніть",
     "Instructions.": "Інструкція.",
@@ -1509,6 +1511,8 @@ export const localization = {
       "To select alliances of countries randomly, click",
     "To clear selected country alliances, click":
       "To clear selected country alliances, click",
+    "To turn sound effects on/off, click":
+      "To turn sound effects on/off, click",
     "To clear the last selected country alliance, click":
       "To clear the last selected country alliance, click",
     "Instructions.": "Instructions.",
@@ -2442,6 +2446,8 @@ export const localization = {
       "Um Länder-Allianzen zufällig auszuwählen, klicken Sie hier",
     "To clear selected country alliances, click":
       "Um die ausgewählten Länder Allianzen zu löschen, klicken Sie hier",
+    "To turn sound effects on/off, click":
+      "Um Soundeffekte ein-/auszuschalten, klicken Sie auf",
     "To clear the last selected country alliance, click":
       "Um das zuletzt ausgewählte Länderbündnis zu löschen, klicken Sie hier",
     "Instructions.": "Anweisungen.",
@@ -3487,6 +3493,8 @@ export const localization = {
       "Pour sélectionner aléatoirement des alliances de pays, cliquez ici",
     "To clear selected country alliances, click":
       "Pour supprimer les alliances de pays sélectionnés, cliquez ici",
+    "To turn sound effects on/off, click":
+      "Pour activer/désactiver les effets sonores, cliquez sur",
     "To clear the last selected country alliance, click":
       "Pour supprimer la dernière alliance de pays sélectionnée, cliquez",
     "To play with your friend, you need: 1. Choose the desired game configuration, whether you want to guess countries and alliances of countries from all over the world or only independent ones, receive all or only text clues (country name, country capital, region, subregion) or visual clues (country coat of arms, country flag, country's outline on map, photo from country) or choose the hints yourself during the game, time (in seconds) to try to guess the opponent's country, number of bonus countries. You can do this on this page or on the main page (after creating a game room, you will not be able to change this setting). 2. Create a game room and a link to the game for your friend by clicking the 'Create Game Room' button. 3. Copy the game link by clicking the 'Copy Link' button and send it to your friend or share the game link by clicking the 'Share Link With Friend' button. 4. After completing a game or several games, you can delete the game room by clicking the 'Delete Game Room' button (after deleting the game room, your friend will no longer be able to use the game link to play with you).":
@@ -4373,6 +4381,8 @@ export const localization = {
       "No se pudo eliminar la sala de juegos con ID:",
     "To clear selected country alliances, click":
       "Para eliminar las alianzas de los países seleccionados, haga clic",
+    "To turn sound effects on/off, click":
+      "Para activar/desactivar los efectos de sonido, haga clic en",
     "To clear the last selected country alliance, click":
       "Para borrar la última alianza de países seleccionada, haga clic aquí",
     "Play With A Friend Mode": "Modo Jugar con un Amigo",
@@ -5307,6 +5317,8 @@ export const localization = {
       "Per selezionare alleanze di paesi in modo casuale, clicca qui",
     "To clear selected country alliances, click":
       "Per rimuovere le alleanze dei paesi selezionati, clicca qui",
+    "To turn sound effects on/off, click":
+      "Per attivare/disattivare gli effetti sonori, clicca su",
     "To clear the last selected country alliance, click":
       "Per cancellare l'ultima alleanza di paesi selezionata, fare clic su",
     "Hints:": "Suggerimenti:",

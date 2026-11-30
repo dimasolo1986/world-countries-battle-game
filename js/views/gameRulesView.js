@@ -39,6 +39,9 @@ class gameRulesView {
   _gameRulesClearCountriesSelectionDescription = document.querySelector(
     ".game-rules-clear-country-selection-description",
   );
+  _gameRulesSoundToggleDescription = document.querySelector(
+    ".game-rules-sound-toggle-description",
+  );
   _gameRulesBonusCountriesDescription = document.querySelector(
     ".game-rules-bonus-countries-rules",
   );
@@ -150,6 +153,11 @@ class gameRulesView {
     this._gameRulesClearCountriesSelectionDescription.textContent = `${
       localization[model.worldCountries.language][
         "To clear selected country alliances, click"
+      ]
+    }`;
+    this._gameRulesSoundToggleDescription.textContent = `${
+      localization[model.worldCountries.language][
+        "To turn sound effects on/off, click"
       ]
     }`;
     this._gameRulesNameHeading.textContent = `📝 ${
