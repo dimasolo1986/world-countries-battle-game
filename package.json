@@ -8,17 +8,17 @@
   },
   "scripts": {
     "start": "set PORT=5000 && parcel index.html",
-    "build": "parcel build index.html --dist-dir ./dist --public-url ./ --no-source-maps",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && parcel build index.html --dist-dir ./dist --public-url ./ --no-source-maps",
     "deploy": "npm run build && gh-pages -d dist --cname www.countriesguesser.com"
   },
   "author": "Solovei Dmytro",
   "license": "ISC",
   "browserslist": [
-    "> 0.2%",
+    "> 0.5%",
     "not dead",
-    "ios_saf >= 10",
-    "safari >= 10",
-    "chrome >= 60"
+    "ios_saf >= 13",
+    "safari >= 13",
+    "chrome >= 80"
   ],
   "devDependencies": {
     "@parcel/packager-raw-url": "^2.16.4",
