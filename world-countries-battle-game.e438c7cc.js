@@ -4319,7 +4319,7 @@ class Player {
                 this.opponentPlayer.openUserHintSelectionWindow = false;
                 this.countriesNumberField.textContent = this.opponentPlayer.countryCodes.length;
                 this.gameMessageField.textContent = `\u{2139}\u{FE0F} ${(0, _uaJs.localization)[_modelJs.worldCountries.language]["Computer is guessing your country..."]}`;
-                await this.sleep(700);
+                await this.sleep(300);
                 if (this.countriesToGuess.length !== 0) {
                     countryIndex = (0, _helpersJs.getRandomInt)(0, this.countriesToGuess.length - 1);
                     countryCode = this.countriesToGuess[countryIndex];
@@ -7209,7 +7209,7 @@ var _sfxJs = require("./sfx.js");
 var _configJs = require("./config.js");
 var _modelJs = require("./model.js");
 var _chatJs = require("./chat.js");
-function preloadBoundsTiles(map, bounds, timeoutMs = 300) {
+function preloadBoundsTiles(map, bounds, timeoutMs = 500) {
     try {
         let layer;
         map.eachLayer((l)=>{
