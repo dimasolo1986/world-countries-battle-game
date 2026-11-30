@@ -4,7 +4,7 @@ import { WORLD_MAP_BOUNDS } from "./config.js";
 import * as model from "./model.js";
 import { takeChatForMap } from "./chat.js";
 
-export function preloadBoundsTiles(map, bounds, timeoutMs = 500) {
+export function preloadBoundsTiles(map, bounds, timeoutMs = 700) {
   try {
     let layer;
     map.eachLayer((l) => {

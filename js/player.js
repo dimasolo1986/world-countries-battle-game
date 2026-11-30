@@ -2078,7 +2078,7 @@ export class Player {
             "Computer is guessing your country..."
           ]
         }`;
-        await this.sleep(300);
+        await this.sleep(200);
         if (this.countriesToGuess.length !== 0) {
           countryIndex = getRandomInt(0, this.countriesToGuess.length - 1);
           countryCode = this.countriesToGuess[countryIndex];
