@@ -37,12 +37,12 @@
     <link rel="preload" href="inter-latin-700-normal.8f76b718.woff2" as="font" type="font/woff2" crossorigin="">
     <link rel="preload" href="poppins-latin-600-normal.414c1233.woff2" as="font" type="font/woff2" crossorigin="">
     <link rel="preload" href="poppins-latin-700-normal.0ebdad10.woff2" as="font" type="font/woff2" crossorigin="">
-    <link href="world-countries-battle-game.93ff9ca8.css" rel="stylesheet">
+    <link href="world-countries-battle-game.a8c5508a.css" rel="stylesheet">
     <link rel="icon" type="image/png" sizes="32x32" href="globe.06161c78.png">
-    <link href="world-countries-battle-game.31c0b28a.css" rel="stylesheet">
-    <link rel="stylesheet" href="world-countries-battle-game.a7830594.css">
+    <link href="world-countries-battle-game.23d61a04.css" rel="stylesheet">
+    <link rel="stylesheet" href="world-countries-battle-game.33176977.css">
     <link rel="stylesheet" href="world-countries-battle-game.12c12642.css">
-    <link rel="stylesheet" href="world-countries-battle-game.58f4f8c8.css">
+    <link rel="stylesheet" href="world-countries-battle-game.54f3b4b9.css">
     <script defer="" src="world-countries-battle-game.f8a6029b.js"></script>
     <script>document.addEventListener("DOMContentLoaded",function(){document.querySelector("#startButtonText").classList.remove("not-displayed"),document.querySelector("#startLoaderSpinner").classList.add("not-displayed");let e=document.getElementById("language-selector"),t=new Option("ENG 🇬🇧","en"),n=new Option("УКР 🇺🇦","ua"),o=new Option("GER 🇩🇪","de"),l=new Option("FRA 🇫🇷","fr"),a=new Option("SPA 🇪🇸","es"),i=new Option("ITA 🇮🇹","it");e.add(t),e.add(n),e.add(o),e.add(l),e.add(a),e.add(i);let d=localStorage.getItem("language");d?e.value=d:e.value="en";let s=new URLSearchParams(window.location.search.replace(/[\u200B-\u200D\uFEFF]/g,"")),r=s.get("gameRoom"),c=s.get("allCountries"),u=s.get("time"),m=s.get("hints"),g=s.get("bonus");if(r){window.RTCPeerConnection||alert("Sorry, your browser is blocking WebRTC (communication channel) for playing with a friend. Try another one.");let e=document.querySelector(".game-room-input-container");e&&e.classList.add("not-displayed");let t=document.querySelector("#create-game-room-container");t&&t.classList.add("not-displayed");let n=document.querySelector("#game-room-heading-container");if(n){document.querySelector("#game-room-heading-id").textContent=r;let e=document.querySelector("#opponent-connection-main-page-text");e&&(e.dataset.connection="Checking Connection...",e.textContent="Checking Connection...",e.style.color="darkblue"),n.classList.remove("not-displayed")}}if(c){let e=document.getElementById("only-independent-countries-select");e.disabled=!0,e.style.pointerEvents="none","true"===c?e.value="All Countries":e.value="Independent Countries"}if(m){let e=document.getElementById("hint-types-select");e.disabled=!0,e.style.pointerEvents="none","all"===m?e.value="All Hints":"text"===m?e.value="Text Hints":"visual"===m?e.value="Visual Hints":"select"===m?e.value="Choose Hints":"none"===m&&(e.value="No Hints")}if(u){let e=document.getElementById("time-select");e.disabled=!0,e.style.pointerEvents="none",e.value=u}if(g){let e=document.getElementById("bonus-countries-select");e.disabled=!0,e.style.pointerEvents="none",e.value=g}});</script>
   </head>
@@ -61,10 +61,10 @@
             <div id="country-photo-attribution" style="color:#2f4f4f;margin-top:5px;font-size:.6rem"></div>
           </div>
           <div class="modal-footer" style="justify-content:center;padding:.2rem">
-            <button id="countryPhotoCloseButton" type="button" class="btn btn-sm btn-primary rounded-pill" data-bs-dismiss="modal" style="font-size:.7rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+            <button id="countryPhotoCloseButton" type="button" class="btn btn-sm btn-primary rounded-pill" data-bs-dismiss="modal" style="font-size:.7rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
               Close
             </button>
-            <button id="countryPhotoFullScreenButton" type="button" class="btn btn-sm btn-warning rounded-pill" style="margin-left:5px;font-size:.7rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+            <button id="countryPhotoFullScreenButton" type="button" class="btn btn-sm btn-warning rounded-pill" style="margin-left:5px;font-size:.7rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
               Full Screen
             </button>
           </div>
@@ -84,7 +84,7 @@
              <div id="countryOutlineMap" style="display:inline-block"></div>
           </div>
           <div class="modal-footer" style="justify-content:center;padding:.2rem">
-            <button id="countryOutlineCloseButton" type="button" class="btn btn-sm btn-primary rounded-pill" data-bs-dismiss="modal" style="font-size:.7rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+            <button id="countryOutlineCloseButton" type="button" class="btn btn-sm btn-primary rounded-pill" data-bs-dismiss="modal" style="font-size:.7rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
               Close
             </button>
           </div>
@@ -104,7 +104,7 @@
             <img id="country-flag" width="225px" height="150px">
           </div>
           <div class="modal-footer" style="justify-content:center;padding:.2rem">
-            <button id="flagModalCloseButton" type="button" class="btn btn-sm btn-primary rounded-pill" data-bs-dismiss="modal" style="font-size:.7rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+            <button id="flagModalCloseButton" type="button" class="btn btn-sm btn-primary rounded-pill" data-bs-dismiss="modal" style="font-size:.7rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
               Close
             </button>
           </div>
@@ -124,7 +124,7 @@
             <img id="country-coat-of-arms" width="200px" height="200px">
           </div>
           <div class="modal-footer" style="justify-content:center;padding:.2rem">
-            <button id="coatOfArmsModalCloseButton" type="button" class="btn btn-sm btn-primary rounded-pill" data-bs-dismiss="modal" style="font-size:.7rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+            <button id="coatOfArmsModalCloseButton" type="button" class="btn btn-sm btn-primary rounded-pill" data-bs-dismiss="modal" style="font-size:.7rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
               Close
             </button>
           </div>
@@ -149,7 +149,7 @@
             </div>
           </div>
           <div class="modal-footer" style="justify-content:center;padding:.2rem">
-            <button id="gameRulesCloseButton" type="button" class="btn btn-sm btn-primary rounded-pill" data-bs-dismiss="modal" style="font-size:.7rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+            <button id="gameRulesCloseButton" type="button" class="btn btn-sm btn-primary rounded-pill" data-bs-dismiss="modal" style="font-size:.7rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
               Close
             </button>
           </div>
@@ -168,7 +168,7 @@
             <div id="gameCountryAllianceGuessedCountries"></div>
           </div>
           <div class="modal-footer" style="justify-content:center;padding:.5rem">
-            <button id="gameCountryAllianceGuessedCloseButton" type="button" class="btn btn-sm btn-primary rounded-pill" style="font-size:.75rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+            <button id="gameCountryAllianceGuessedCloseButton" type="button" class="btn btn-sm btn-primary rounded-pill" style="font-size:.75rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
               Close
             </button>
           </div>
@@ -192,7 +192,7 @@
           
         </div>
         <div class="modal-footer" style="justify-content:center;padding:.5rem">
-            <button id="gameUserHintSelectionPlayButton" type="button" class="btn btn-sm btn-danger rounded-pill" style="font-size:.75rem;font-weight:700;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+            <button id="gameUserHintSelectionPlayButton" type="button" class="btn btn-sm btn-danger rounded-pill" style="font-size:.75rem;font-weight:700;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
              <div id="playLoaderSpinner" class="text-center text-light not-displayed" style="display:none">
               <div class="spinner-border spinner-border-sm" role="status" style="vertical-align:sub;margin-right:3px">
                 <span class="visually-hidden">Loading...</span>
@@ -215,20 +215,20 @@
               <table>
               <tbody><tr>
                 <td style="border:none">
-                  <img src="ua.2a27948f.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+                  <img src="ua.2a27948f.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
                 </td>
                 <td style="border:none">
-                  <img src="pl.b5678e1b.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+                  <img src="pl.b5678e1b.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
                 </td>
               </tr>
             </tbody></table> &nbsp;<span id="gameCountryAllianceInitialSelectionLabel">Countries Selection</span> &nbsp;
               <table>
               <tbody><tr>
                 <td style="border:none">
-                  <img src="de.7debb015.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+                  <img src="de.7debb015.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
                 </td>
                 <td style="border:none">
-                  <img src="fr.d46159d8.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+                  <img src="fr.d46159d8.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
                 </td>
               </tr>
             </tbody></table>
@@ -249,7 +249,7 @@
               <button id="gameCountryAllianceInitialSelectionTutorialButton" type="button" class="btn btn-sm btn-outline-primary" style="border:none;font-size:.55rem">🎓 Country Alliances Selection — Video Tutorial</button>
               <button id="gameCountryAllianceInitialSelectionRulesButton" type="button" class="btn btn-sm btn-outline-info" style="border:none;margin-left:5px;font-size:.55rem">📝 Rules</button>
               <figure id="countryAllianceSelectionVideoTutorial" class="text-center not-displayed" style="margin-bottom:0">
-        <video class="country-alliances-selection-video-tag" id="countryAllianceSelectionVideo" controls="" loading="lazy" style="border-radius:5px;width:100%;margin-top:10px;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" preload="metadata" poster="country-alliance-guesser-game-start.52520801.png">
+        <video class="country-alliances-selection-video-tag" id="countryAllianceSelectionVideo" controls="" loading="lazy" style="border-radius:5px;width:100%;margin-top:10px;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" preload="metadata" poster="country-alliance-guesser-game-start.52520801.png">
           <source src="country-alliances-selection.54eef27e.mp4" type="video/mp4">
           Your browser does not support the video tag
         </video>
@@ -257,7 +257,7 @@
             </div>
           </div>
           <div class="modal-footer" style="justify-content:center;padding:.5rem">
-            <button id="gameCountryAllianceInitialSelectionRandomButton" type="button" class="btn btn-sm btn-primary" style="font-size:.75rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+            <button id="gameCountryAllianceInitialSelectionRandomButton" type="button" class="btn btn-sm btn-primary" style="font-size:.75rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
               <div id="randomCountrySelectionLoaderSpinner" class="text-center text-light" style="display:none">
                 <div class="spinner-border spinner-border-sm" role="status" style="vertical-align:sub">
                   <span class="visually-hidden">Loading...</span>
@@ -265,7 +265,7 @@
               </div>
               <span id="gameCountryAllianceInitialSelectionRandomEmoji">🎲&nbsp;</span><span id="gameCountryAllianceInitialSelectionRandomButtonText">Random Countries Selection</span>
             </button>
-             <button id="gameCountryAllianceInitialSelectionUserButton" type="button" class="btn btn-sm btn-warning" data-bs-dismiss="modal" style="font-size:.75rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+             <button id="gameCountryAllianceInitialSelectionUserButton" type="button" class="btn btn-sm btn-warning" data-bs-dismiss="modal" style="font-size:.75rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
               🗺️ Choose Countries On Map
             </button>
           </div>
@@ -294,13 +294,13 @@
             <div id="gameResultLeaderboardHint" style="color:#2f4f4f;text-align:center;margin-top:5px;font-size:.7rem"></div>
           </div>
           <div class="modal-footer" style="justify-content:center;padding:.5rem">
-            <button id="gameResultCloseButton" type="button" class="btn btn-sm btn-primary" data-bs-dismiss="modal" style="font-size:.7rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+            <button id="gameResultCloseButton" type="button" class="btn btn-sm btn-primary" data-bs-dismiss="modal" style="font-size:.7rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
               Close
             </button>
-            <button id="shareGameResults" type="button" class="btn btn-sm btn-success" style="margin-left:10px;margin-right:10px;font-size:.7rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+            <button id="shareGameResults" type="button" class="btn btn-sm btn-success" style="margin-left:10px;margin-right:10px;font-size:.7rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
               🏆 Post Result
             </button>
-            <button id="gameResultPlayButton" type="button" class="btn btn-sm btn-danger" data-bs-dismiss="modal" style="font-size:.7rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+            <button id="gameResultPlayButton" type="button" class="btn btn-sm btn-danger" data-bs-dismiss="modal" style="font-size:.7rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
               Play Again
             </button>
           </div>
@@ -334,10 +334,10 @@
             <div id="leaderboardPostStatus" style="min-height:1.4em;margin-top:6px;font-size:.8rem"></div>
           </div>
           <div class="modal-footer" style="justify-content:center;padding:.5rem">
-            <button id="leaderboardPostCancel" type="button" class="btn btn-sm btn-primary" data-bs-dismiss="modal" style="font-size:.8rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+            <button id="leaderboardPostCancel" type="button" class="btn btn-sm btn-primary" data-bs-dismiss="modal" style="font-size:.8rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
               Close
             </button>
-            <button id="leaderboardPostSubmit" type="button" class="btn btn-sm btn-success" style="margin-left:10px;font-size:.8rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+            <button id="leaderboardPostSubmit" type="button" class="btn btn-sm btn-success" style="margin-left:10px;font-size:.8rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
               Post
             </button>
           </div>
@@ -366,7 +366,7 @@
             <div id="leaderboardOwn" style="margin-top:8px;font-weight:700"></div>
           </div>
           <div class="modal-footer" style="justify-content:center;padding:.5rem">
-            <button id="leaderboardCloseButton" type="button" class="btn btn-sm btn-primary" data-bs-dismiss="modal" style="font-size:.8rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+            <button id="leaderboardCloseButton" type="button" class="btn btn-sm btn-primary" data-bs-dismiss="modal" style="font-size:.8rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
               Close
             </button>
           </div>
@@ -389,7 +389,7 @@
             <button id="statsResetButton" type="button" class="btn btn-sm btn-outline-danger" style="font-size:.8rem">
               Reset stats
             </button>
-            <button id="statsCloseButton" type="button" class="btn btn-sm btn-primary" data-bs-dismiss="modal" style="font-size:.8rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+            <button id="statsCloseButton" type="button" class="btn btn-sm btn-primary" data-bs-dismiss="modal" style="font-size:.8rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
               Close
             </button>
           </div>
@@ -451,7 +451,7 @@
 
     <!-- Main Content -->
     <main class="container-fluid d-grid flex-column justify-content-center align-items-center main-container" style="position:relative">
-      <div class="card" style="width:21rem;font-family:Cambria,Cochin,Georgia,Times,Times New Roman,serif;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+      <div class="card" style="width:21rem;font-family:Cambria,Cochin,Georgia,Times,Times New Roman,serif;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
       <div id="carouselConfigAutoplaying" class="carousel slide carousel-fade" data-bs-ride="carousel">
          <div class="carousel-indicators">
     <button type="button" data-bs-target="#carouselConfigAutoplaying" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
@@ -512,16 +512,16 @@
             <table style="vertical-align:middle">
               <tbody><tr>
                 <td style="border:none">
-                  <img src="ua.2a27948f.webp" width="14px" height="14px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+                  <img src="ua.2a27948f.webp" width="14px" height="14px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
                 </td>
                 <td style="border:none">
-                  <img src="pl.b5678e1b.webp" width="14px" height="14px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+                  <img src="pl.b5678e1b.webp" width="14px" height="14px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
                 </td>
                 <td style="border:none">
-                  <img src="de.7debb015.webp" width="14px" height="14px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+                  <img src="de.7debb015.webp" width="14px" height="14px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
                 </td>
                 <td style="border:none">
-                  <img src="fr.d46159d8.webp" width="14px" height="14px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+                  <img src="fr.d46159d8.webp" width="14px" height="14px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
                 </td>
               </tr>
             </tbody></table>
@@ -530,13 +530,13 @@
             <table style="vertical-align:middle;margin-left:10px">
               <tbody><tr>
                 <td style="border:none">
-                  <img src="ca.aae0b383.webp" width="14px" height="14px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+                  <img src="ca.aae0b383.webp" width="14px" height="14px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
                 </td>
                 <td style="border:none">
-                  <img src="us.717ed87a.webp" width="14px" height="14px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+                  <img src="us.717ed87a.webp" width="14px" height="14px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
                 </td>
                 <td style="border:none">
-                  <img src="mx.2b096c69.webp" width="14px" height="14px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+                  <img src="mx.2b096c69.webp" width="14px" height="14px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
                 </td>
               </tr>
             </tbody></table>
@@ -547,10 +547,10 @@
             <table style="vertical-align:middle;margin-left:3px">
               <tbody><tr>
                 <td style="border:none">
-                  <img src="ar.02ba682b.webp" width="14px" height="14px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+                  <img src="ar.02ba682b.webp" width="14px" height="14px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
                 </td>
                 <td style="border:none">
-                  <img src="py.361e8c65.webp" width="14px" height="14px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+                  <img src="py.361e8c65.webp" width="14px" height="14px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
                 </td>
               </tr>
             </tbody></table>
@@ -559,7 +559,7 @@
             <table style="vertical-align:middle;margin-left:8px">
               <tbody><tr>
                 <td style="border:none">
-                  <img src="au.99522651.webp" width="14px" height="14px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+                  <img src="au.99522651.webp" width="14px" height="14px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
                 </td>
               </tr>
             </tbody></table>
@@ -568,7 +568,7 @@
             <table style="vertical-align:middle;margin-left:10px">
               <tbody><tr>
                 <td style="background-color:orange">
-                  <img src="bw.836e4768.webp" width="14px" height="14px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+                  <img src="bw.836e4768.webp" width="14px" height="14px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
                 </td>
               </tr>
             </tbody></table>
@@ -619,7 +619,7 @@
             <span id="game-room-heading-text">Game Room ID:</span><span id="game-room-heading-id" style="margin-left:3px"></span>
             </div>
           <div id="create-game-room-container" class="not-displayed">
-            <button id="create-game-room-button" style="--bs-btn-padding-y:.2rem;--bs-btn-padding-x:.2rem;margin-top:5px;margin-bottom:5px;font-size:.7rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" class="btn btn-sm btn-success" data-text="Create Game Room">
+            <button id="create-game-room-button" style="--bs-btn-padding-y:.2rem;--bs-btn-padding-x:.2rem;margin-top:5px;margin-bottom:5px;font-size:.7rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" class="btn btn-sm btn-success" data-text="Create Game Room">
               🎮 Create Game Room
             </button>
           </div>
@@ -635,7 +635,7 @@
           <button id="support-project-button" style="--bs-btn-padding-y:.25rem;--bs-btn-padding-x:.25rem;border:none;margin-top:5px;font-size:.8rem" class="btn btn-sm btn-outline-warning">
             🔗 Support
           </button>
-          <button id="start-button" style="--bs-btn-padding-y:.2rem;--bs-btn-padding-x:.2rem;width:175px;margin-top:10px;font-family:Cambria,Cochin,Georgia,Times,Times New Roman,serif;font-size:1.2rem;font-weight:700;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" class="btn btn-danger mb-1">
+          <button id="start-button" style="--bs-btn-padding-y:.2rem;--bs-btn-padding-x:.2rem;width:175px;margin-top:10px;font-family:Cambria,Cochin,Georgia,Times,Times New Roman,serif;font-size:1.2rem;font-weight:700;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" class="btn btn-danger mb-1">
             <div id="startLoaderSpinner" class="text-center text-light">
               <div class="spinner-border spinner-border-sm" role="status">
                 <span class="visually-hidden">Loading...</span>
@@ -649,9 +649,9 @@
     <div id="countriesBattleGamePlay" style="background:#f8f8ff" class="not-displayed">
       <div id="playMap" style="background-color:#99d9f2;width:100vw;height:100vh;position:fixed"></div>
     </div>
-    <div id="create-game-room-page" class="container-fluid px-4 not-displayed" style="color:#000;text-align:justify;scrollbar-width:thin;background:#f8f8ff;height:100vh;font-family:Cambria,Cochin,Georgia,Times,Times New Roman,serif;overflow:auto;box-shadow:inset 0 30px 60px -12px rgba(50,50,93,.38),inset 0 18px 36px -18px rgba(0,0,0,.38)">
+    <div id="create-game-room-page" class="container-fluid px-4 not-displayed" style="color:#000;text-align:justify;scrollbar-width:thin;background:#f8f8ff;height:100vh;font-family:Cambria,Cochin,Georgia,Times,Times New Roman,serif;overflow:auto;box-shadow:inset 0 30px 60px -12px #32325d61,inset 0 18px 36px -18px #00000061">
       <div class="text-center" style="font-size:.9rem">
-        <button type="button" class="btn btn-sm btn-warning return-game-room" style="margin-top:10px;margin-bottom:5px;font-size:.8rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+        <button type="button" class="btn btn-sm btn-warning return-game-room" style="margin-top:10px;margin-bottom:5px;font-size:.8rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
           BACK TO MAIN PAGE
         </button>
         <div class="game-room-instructions-text" style="color:#000;text-align:justify;margin-top:5px;font-size:.9rem">
@@ -695,10 +695,10 @@
 </div>
           </div>
         <p class="game-room-create-delete" style="margin-top:10px;margin-bottom:7px">
-          <button type="button" class="btn btn-sm btn-success create-game-room" style="--bs-btn-padding-y:.2rem;--bs-btn-padding-x:.2rem;margin-right:10px;font-size:.7rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+          <button type="button" class="btn btn-sm btn-success create-game-room" style="--bs-btn-padding-y:.2rem;--bs-btn-padding-x:.2rem;margin-right:10px;font-size:.7rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
             🎮 Create Game Room
           </button>
-          <button disabled="" type="button" class="btn btn-sm btn-danger delete-game-room" style="--bs-btn-padding-y:.2rem;--bs-btn-padding-x:.2rem;font-size:.7rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+          <button disabled="" type="button" class="btn btn-sm btn-danger delete-game-room" style="--bs-btn-padding-y:.2rem;--bs-btn-padding-x:.2rem;font-size:.7rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
             🗑️ Delete Game Room
           </button>
           </p><div>
@@ -716,13 +716,13 @@
         </div>
         <p></p>
         <p class="game-room-heading" style="margin-top:10px;margin-bottom:10px">
-        <button disabled="" type="button" class="btn btn-sm btn-info copy-to-clipboard-link" style="--bs-btn-padding-y:.2rem;--bs-btn-padding-x:.2rem;margin-right:10px;font-size:.7rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+        <button disabled="" type="button" class="btn btn-sm btn-info copy-to-clipboard-link" style="--bs-btn-padding-y:.2rem;--bs-btn-padding-x:.2rem;margin-right:10px;font-size:.7rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
             📋 Copy Link
           </button>
-          <button disabled="" type="button" class="btn btn-sm btn-warning share-game-room" style="--bs-btn-padding-y:.2rem;--bs-btn-padding-x:.2rem;font-size:.7rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+          <button disabled="" type="button" class="btn btn-sm btn-warning share-game-room" style="--bs-btn-padding-y:.2rem;--bs-btn-padding-x:.2rem;font-size:.7rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
             🔗 Share Link With Friend
           </button>
-          </p><div> <button id="start-button-game-room" style="--bs-btn-padding-y:.2rem;--bs-btn-padding-x:.2rem;width:200px;margin-top:5px;font-family:Cambria,Cochin,Georgia,Times,Times New Roman,serif;font-size:1.2rem;font-weight:700;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" class="btn btn-danger mb-2">
+          </p><div> <button id="start-button-game-room" style="--bs-btn-padding-y:.2rem;--bs-btn-padding-x:.2rem;width:200px;margin-top:5px;font-family:Cambria,Cochin,Georgia,Times,Times New Roman,serif;font-size:1.2rem;font-weight:700;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" class="btn btn-danger mb-2">
            <div id="startLoaderSpinnerGameRoom" class="text-center text-light not-displayed">
               <div class="spinner-border spinner-border-sm" role="status">
                 <span class="visually-hidden">Loading...</span>
@@ -733,13 +733,13 @@
         <p></p>
       </div>
     </div>
-    <div id="donate-author-page" class="container-fluid px-4 not-displayed" style="color:#6495ed;text-align:justify;scrollbar-width:thin;background:#f8f8ff;height:100vh;font-family:Cambria,Cochin,Georgia,Times,Times New Roman,serif;overflow:auto;box-shadow:inset 0 30px 60px -12px rgba(50,50,93,.38),inset 0 18px 36px -18px rgba(0,0,0,.38)">
+    <div id="donate-author-page" class="container-fluid px-4 not-displayed" style="color:#6495ed;text-align:justify;scrollbar-width:thin;background:#f8f8ff;height:100vh;font-family:Cambria,Cochin,Georgia,Times,Times New Roman,serif;overflow:auto;box-shadow:inset 0 30px 60px -12px #32325d61,inset 0 18px 36px -18px #00000061">
       <div class="text-center">
-        <button type="button" class="btn btn-sm btn-warning return-donate" style="margin-top:15px;margin-bottom:5px;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+        <button type="button" class="btn btn-sm btn-warning return-donate" style="margin-top:15px;margin-bottom:5px;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
           BACK
         </button>
         <div>
-          <img src="Dmytro_Solovei.a3309ab2.jpg" style="border:2px solid #d3d3d3;border-radius:50%;width:50px;height:50px;margin-top:5px;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" loading="lazy" alt="Author Photo">
+          <img src="Dmytro_Solovei.a3309ab2.jpg" style="border:2px solid #d3d3d3;border-radius:50%;width:50px;height:50px;margin-top:5px;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" loading="lazy" alt="Author Photo">
         </div>
         <div class="donate-text" style="color:#000;margin-top:10px;font-size:.9rem">
           If you like this project, you can share it with your friends or
@@ -748,10 +748,10 @@
           world map). Thank you!
         </div>
         <p class="donate-heading" style="margin-top:10px;margin-bottom:10px">
-          <button type="button" class="btn btn-sm btn-warning share-donate" style="font-size:1rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+          <button type="button" class="btn btn-sm btn-warning share-donate" style="font-size:1rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
             🔗 Share
           </button>
-          <a target="_blank" href="https://donatello.to/DmytroSolovei" class="btn btn-sm btn-primary donate-link" style="margin-left:15px;font-size:1rem;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+          <a target="_blank" href="https://donatello.to/DmytroSolovei" class="btn btn-sm btn-primary donate-link" style="margin-left:15px;font-size:1rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
             🪙 Make Donate
           </a>
         </p>
@@ -759,15 +759,15 @@
           <div id="donate-qr-code-text" style="font-weight:bolder">
             QR Code
           </div>
-          <img src="donate.3e590886.png" alt="Donate Author" loading="lazy" style="border:1px solid #000;border-radius:5px;width:165px;height:165px;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+          <img src="donate.3e590886.png" alt="Donate Author" loading="lazy" style="border:1px solid #000;border-radius:5px;width:165px;height:165px;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
         </div>
         <a target="_blank" href="https://stand-with-ukraine.pp.ua" style="cursor:pointer;margin-top:10px;margin-bottom:5px;display:block">
-          <img src="https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/StandWithUkraine.svg" alt="Help Ukraine" loading="lazy" style="box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+          <img src="https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/StandWithUkraine.svg" alt="Help Ukraine" loading="lazy" style="box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
         </a>
       </div>
     </div>
-    <div id="game-rules" class="container-fluid px-3 not-displayed" style="text-align:justify;scrollbar-width:thin;background:#f8f8ff;height:100vh;font-family:Cambria,Cochin,Georgia,Times,Times New Roman,serif;overflow-y:auto;box-shadow:inset 0 30px 60px -12px rgba(50,50,93,.38),inset 0 18px 36px -18px rgba(0,0,0,.38)">
-      <button type="button" class="btn btn-sm btn-warning return-game-rules" style="margin-top:10px;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+    <div id="game-rules" class="container-fluid px-3 not-displayed" style="text-align:justify;scrollbar-width:thin;background:#f8f8ff;height:100vh;font-family:Cambria,Cochin,Georgia,Times,Times New Roman,serif;overflow-y:auto;box-shadow:inset 0 30px 60px -12px #32325d61,inset 0 18px 36px -18px #00000061">
+      <button type="button" class="btn btn-sm btn-warning return-game-rules" style="margin-top:10px;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
         BACK
       </button>
       <p class="game-rules-heading" style="margin-top:10px;margin-bottom:5px"></p>
@@ -790,16 +790,16 @@
         <table>
           <tbody><tr>
             <td style="border:none">
-              <img src="ua.2a27948f.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+              <img src="ua.2a27948f.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
             </td>
             <td style="border:none">
-              <img src="pl.b5678e1b.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+              <img src="pl.b5678e1b.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
             </td>
             <td style="border:none">
-              <img src="de.7debb015.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+              <img src="de.7debb015.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
             </td>
             <td style="border:none">
-              <img src="fr.d46159d8.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+              <img src="fr.d46159d8.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
             </td>
           </tr>
         </tbody></table>
@@ -809,13 +809,13 @@
         <table>
           <tbody><tr>
             <td style="border:none">
-              <img src="ca.aae0b383.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+              <img src="ca.aae0b383.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
             </td>
             <td style="border:none">
-              <img src="us.717ed87a.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+              <img src="us.717ed87a.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
             </td>
             <td style="border:none">
-              <img src="mx.2b096c69.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+              <img src="mx.2b096c69.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
             </td>
           </tr>
         </tbody></table>
@@ -826,10 +826,10 @@
         <table>
           <tbody><tr>
             <td style="border:none">
-              <img src="ar.02ba682b.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+              <img src="ar.02ba682b.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
             </td>
             <td style="border:none">
-              <img src="py.361e8c65.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+              <img src="py.361e8c65.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
             </td>
           </tr>
         </tbody></table>
@@ -839,7 +839,7 @@
         <table>
           <tbody><tr>
             <td style="border:none">
-              <img src="au.99522651.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+              <img src="au.99522651.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
             </td>
           </tr>
         </tbody></table>
@@ -850,7 +850,7 @@
         <table>
           <tbody><tr>
             <td style="background-color:orange">
-              <img src="bw.836e4768.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" alt="Country Flag">
+              <img src="bw.836e4768.webp" width="12px" height="12px" style="border:1px solid gray;border-radius:50%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" alt="Country Flag">
             </td>
           </tr>
         </tbody></table>
@@ -916,27 +916,27 @@
         <figcaption class="game-rules-country-alliance-selection-video-tutorial" style="margin-top:5px;font-family:sans-serif;font-size:.9rem;font-weight:700">
           Country Alliances Selection — Video Tutorial
         </figcaption>
-        <video class="country-alliances-selection-video-tag" controls="" loading="lazy" style="border-radius:5px;width:85%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" preload="metadata" poster="country-alliance-guesser-game-start.52520801.png">
+        <video class="country-alliances-selection-video-tag" controls="" loading="lazy" style="border-radius:5px;width:85%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" preload="metadata" poster="country-alliance-guesser-game-start.52520801.png">
           <source src="country-alliances-selection.54eef27e.mp4" type="video/mp4">
           Your browser does not support the video tag
         </video>
         <figcaption class="game-rules-country-alliance-gameplay-video-tutorial" style="margin-top:5px;font-family:sans-serif;font-size:.9rem;font-weight:700">
           Country Alliance Guesser Gameplay
         </figcaption>
-        <video class="country-alliances-gameplay-video-tag" controls="" loading="lazy" style="border-radius:5px;width:85%;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" preload="metadata" poster="country-alliance-guesser-game-play.bd7d4f61.png">
+        <video class="country-alliances-gameplay-video-tag" controls="" loading="lazy" style="border-radius:5px;width:85%;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" preload="metadata" poster="country-alliance-guesser-game-play.bd7d4f61.png">
           <source src="country-alliances-gameplay.1408c126.mp4" type="video/mp4">
           Your browser does not support the video tag
         </video>
       </figure>
     </div>
 
-    <div id="about" class="container-fluid px-4 not-displayed" style="text-align:justify;scrollbar-width:thin;background:#f8f8ff;height:100vh;font-family:Cambria,Cochin,Georgia,Times,Times New Roman,serif;font-size:.9rem;overflow-y:auto;box-shadow:inset 0 30px 60px -12px rgba(50,50,93,.38),inset 0 18px 36px -18px rgba(0,0,0,.38)">
-      <button type="button" class="btn btn-sm btn-warning return-about" style="margin-top:10px;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+    <div id="about" class="container-fluid px-4 not-displayed" style="text-align:justify;scrollbar-width:thin;background:#f8f8ff;height:100vh;font-family:Cambria,Cochin,Georgia,Times,Times New Roman,serif;font-size:.9rem;overflow-y:auto;box-shadow:inset 0 30px 60px -12px #32325d61,inset 0 18px 36px -18px #00000061">
+      <button type="button" class="btn btn-sm btn-warning return-about" style="margin-top:10px;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
         BACK
       </button>
       <div class="text-center" style="width:100%">
         <p id="stand-with-ukraine" style="margin-top:10px;margin-bottom:.3rem">
-          <a href="https://vshymanskyy.github.io/StandWithUkraine" title="Stand With Ukraine" target="_blank" rel="external"><img style="box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)" width="100%" alt="Help Ukraine" src="https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/banner-direct-single.svg"></a>
+          <a href="https://vshymanskyy.github.io/StandWithUkraine" title="Stand With Ukraine" target="_blank" rel="external"><img style="box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" width="100%" alt="Help Ukraine" src="https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/banner-direct-single.svg"></a>
         </p>
       </div>
       <p class="about-ukraine-help-description" style="display:inline">
@@ -965,7 +965,7 @@
         <span class="about-ai-description">🧠 Play against an AI: download the AI skills folder and add it to an AI tool that supports skills and Playwright MCP (for example Claude Code or Cursor). Create a game room in friend mode, send the room link to the AI and play against it.</span>
         <a class="about-ai-download" href="assets/ai/countries-guesser-player.zip" download="countries-guesser-player.zip" style="text-decoration:none">Download AI skills</a>
       </p>
-      <img src="Dmytro_Solovei.a3309ab2.jpg" loading="lazy" alt="Dmytro_Solovei" style="float:right;border:2px solid #888a8b;border-radius:5px;width:5rem;height:5rem;margin-left:15px;box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 2px 10px rgba(0,0,0,.12)">
+      <img src="Dmytro_Solovei.a3309ab2.jpg" loading="lazy" alt="Dmytro_Solovei" style="float:right;border:2px solid #888a8b;border-radius:5px;width:5rem;height:5rem;margin-left:15px;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
       <p class="about-developer" style="display:inline">
         Project was created by Software Developer from Ukraine -
       </p>
@@ -1000,17 +1000,17 @@
     <!-- Footer -->
     <footer class="bg-dark text-white py-1 sticky-bottom">
       <small style="margin-left:5px"><a href="https://dimasolo.pythonanywhere.com" target="_blank" rel="external" style="text-decoration:none"><img src="logo.2a57f259.png" style="height:1.7rem" alt="Dima Solovei Logo" loading="lazy"> </a></small>
-      <span class="small" style="color:rgba(255,255,255,.5);font-size:.7em"><em>© 2026, Dima Solovei</em></span>
+      <span class="small" style="color:#ffffff80;font-size:.7em"><em>© 2026, Dima Solovei</em></span>
       <a id="world-countries-quiz-site" href="https://www.worldcountriesquiz.com" target="_blank" style="color:#85c1e9;float:right;cursor:pointer;margin-right:10px;text-decoration:none">worldcountriesquiz.com</a>
     </footer>
     <div id="main-chat-slot" class="not-displayed sticky-bottom"></div>
 
-    <script defer="" src="world-countries-battle-game.c7ae7326.js"></script>
-    <script src="world-countries-battle-game.f922dca1.js" nomodule="" defer=""></script><script type="module" src="world-countries-battle-game.7d7c4606.js"></script>
-    <script src="world-countries-battle-game.8f10fb8d.js" nomodule="" defer=""></script><script type="module" src="world-countries-battle-game.e38837e5.js"></script>
-    <script src="world-countries-battle-game.a4798c9a.js" nomodule="" defer=""></script><script type="module" src="world-countries-battle-game.2d916c19.js"></script>
-    <script src="world-countries-battle-game.fff7fc32.js" nomodule="" defer=""></script><script type="module" src="world-countries-battle-game.f9bfa05d.js"></script>
-    <script src="world-countries-battle-game.a33a2ac6.js" nomodule="" defer=""></script><script type="module" src="world-countries-battle-game.3275d3a6.js"></script>
+    <script defer="" src="world-countries-battle-game.70d26ea5.js"></script>
+    <script type="module" src="world-countries-battle-game.e35f1aa6.js"></script>
+    <script type="module" src="world-countries-battle-game.cab0a737.js"></script>
+    <script type="module" src="world-countries-battle-game.3b5b87ed.js"></script>
+    <script type="module" src="world-countries-battle-game.f9bfa05d.js"></script>
+    <script type="module" src="world-countries-battle-game.097de5f3.js"></script>
   
 
 </body></html>
