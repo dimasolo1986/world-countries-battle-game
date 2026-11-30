@@ -2781,6 +2781,7 @@ parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Player", ()=>Player);
 var _uaJs = require("./localization/ua.js");
 var _configJs = require("./config.js");
+var _playMapJs = require("./playMap.js");
 var _sfxJs = require("./sfx.js");
 var _helpersJs = require("./helpers.js");
 var _chatJs = require("./chat.js");
@@ -4354,11 +4355,12 @@ class Player {
                 const countryBoundary = this.playMap.countryBoundariesAndMarkersLayer.boundaries[countryCode];
                 const countryMarker = this.playMap.countryBoundariesAndMarkersLayer.markers[countryCode];
                 const countryPopup = countryMarker.getPopup();
+                const countryBound = this.playMap.countryBoundariesAndMarkersLayer.bounds[countryCode];
+                if (countryBound) await (0, _playMapJs.preloadBoundsTiles)(this.opponentPlayer.playerMap, countryBound.bounds);
                 this.opponentPlayer.countryMarkersStyles[countryCode] = {
                     opacity: 0
                 };
                 countryMarker.setOpacity(0);
-                const countryBound = this.playMap.countryBoundariesAndMarkersLayer.bounds[countryCode];
                 this.opponentPlayer.openCountryPopup(countryPopup);
                 const countryCoordinates = country.latlng ? country.latlng : country.capitalLatLng;
                 if (countryBound) this.opponentPlayer.playerMap.fitBounds(countryBound.bounds, {
@@ -7197,116 +7199,51 @@ class Player {
     }
 }
 
-},{"./localization/ua.js":"3eDg2","./config.js":"kBqbe","./sfx.js":"8iT9A","./helpers.js":"j4etx","./chat.js":"eqjXa","./model.js":"6YxfE","./hotCold.js":"77C4h","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"77C4h":[function(require,module,exports,__globalThis) {
+},{"./localization/ua.js":"3eDg2","./config.js":"kBqbe","./playMap.js":"jEXSO","./sfx.js":"8iT9A","./helpers.js":"j4etx","./chat.js":"eqjXa","./model.js":"6YxfE","./hotCold.js":"77C4h","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"jEXSO":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
-parcelHelpers.export(exports, "TEMPERATURES", ()=>TEMPERATURES);
-parcelHelpers.export(exports, "distanceKm", ()=>distanceKm);
-parcelHelpers.export(exports, "getTemperature", ()=>getTemperature);
-parcelHelpers.export(exports, "getDirection", ()=>getDirection);
-parcelHelpers.export(exports, "candidatesMatching", ()=>candidatesMatching);
-const TEMPERATURES = [
-    "burning",
-    "hot",
-    "warm",
-    "cool",
-    "cold"
-];
-const ADJACENT_REGIONS = {
-    Europe: [
-        "Asia",
-        "Africa"
-    ],
-    Asia: [
-        "Europe",
-        "Africa",
-        "Oceania"
-    ],
-    Africa: [
-        "Europe",
-        "Asia"
-    ],
-    Oceania: [
-        "Asia"
-    ],
-    Americas: [],
-    Antarctic: []
-};
-const ISLAND_BURNING_KM = 1000;
-const ARROWS = [
-    "\u2B06\uFE0F",
-    "\u2197\uFE0F",
-    "\u27A1\uFE0F",
-    "\u2198\uFE0F",
-    "\u2B07\uFE0F",
-    "\u2199\uFE0F",
-    "\u2B05\uFE0F",
-    "\u2196\uFE0F"
-];
-const DIRECTIONS = [
-    "North",
-    "North-East",
-    "East",
-    "South-East",
-    "South",
-    "South-West",
-    "West",
-    "North-West"
-];
-const toRad = (deg)=>deg * Math.PI / 180;
-const distanceKm = function(from, to) {
-    const dLat = toRad(to[0] - from[0]);
-    const dLng = toRad(to[1] - from[1]);
-    const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(from[0])) * Math.cos(toRad(to[0])) * Math.sin(dLng / 2) ** 2;
-    return 12742 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-};
-const hasLatLng = (country)=>Array.isArray(country?.latlng) && country.latlng.length === 2;
-const getTemperature = function(guess, target) {
-    const bordersEachOther = guess.countryBorders?.includes(target.cca3) || target.countryBorders?.includes(guess.cca3);
-    if (bordersEachOther) return "burning";
-    const isIsland = !guess.countryBorders?.length || !target.countryBorders?.length;
-    if (isIsland && hasLatLng(guess) && hasLatLng(target) && distanceKm(guess.latlng, target.latlng) <= ISLAND_BURNING_KM) return "burning";
-    if (guess.countrySubregion && guess.countrySubregion === target.countrySubregion) return "hot";
-    if (guess.countryRegion && guess.countryRegion === target.countryRegion) return "warm";
-    if (ADJACENT_REGIONS[guess.countryRegion]?.includes(target.countryRegion)) return "cool";
-    return "cold";
-};
-const getDirection = function(guess, target) {
-    if (!hasLatLng(guess) || !hasLatLng(target)) return null;
-    const lat1 = toRad(guess.latlng[0]);
-    const lat2 = toRad(target.latlng[0]);
-    const dLng = toRad(target.latlng[1] - guess.latlng[1]);
-    const y = Math.sin(dLng) * Math.cos(lat2);
-    const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
-    const bearing = (Math.atan2(y, x) * (180 / Math.PI) + 360) % 360;
-    const index = Math.round(bearing / 45) % 8;
-    return {
-        arrow: ARROWS[index],
-        label: DIRECTIONS[index]
-    };
-};
-const candidatesMatching = function(candidateCodes, countries, guessCode, temperature, direction) {
-    const guess = countries[guessCode];
-    if (!guess) return candidateCodes;
-    const matching = candidateCodes.filter((code)=>{
-        const candidate = countries[code];
-        if (!candidate || code === guessCode) return false;
-        if (getTemperature(guess, candidate) !== temperature) return false;
-        if (!direction) return true;
-        return getDirection(guess, candidate)?.arrow === direction.arrow;
-    });
-    return matching.length ? matching : candidateCodes;
-};
-
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"jEXSO":[function(require,module,exports,__globalThis) {
-var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
-parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "preloadBoundsTiles", ()=>preloadBoundsTiles);
 parcelHelpers.export(exports, "PlayMap", ()=>PlayMap);
 var _uaJs = require("./localization/ua.js");
 var _sfxJs = require("./sfx.js");
 var _configJs = require("./config.js");
 var _modelJs = require("./model.js");
 var _chatJs = require("./chat.js");
+function preloadBoundsTiles(map, bounds, timeoutMs = 300) {
+    try {
+        let layer;
+        map.eachLayer((l)=>{
+            if (l instanceof L.TileLayer) layer = l;
+        });
+        if (!layer) return Promise.resolve();
+        const maxZoom = layer.options.maxZoom ?? 18;
+        const zoom = Math.min(Math.round(map.getBoundsZoom(bounds)), maxZoom);
+        const center = map.project(L.latLngBounds(bounds).getCenter(), zoom);
+        const half = map.getSize().divideBy(2);
+        const tile = layer.getTileSize().x;
+        const count = 2 ** zoom;
+        const x0 = Math.floor((center.x - half.x) / tile) - 1;
+        const x1 = Math.floor((center.x + half.x) / tile) + 1;
+        const y0 = Math.max(0, Math.floor((center.y - half.y) / tile) - 1);
+        const y1 = Math.min(count - 1, Math.floor((center.y + half.y) / tile) + 1);
+        const loads = [];
+        for(let x = x0; x <= x1; x++)for(let y = y0; y <= y1; y++)loads.push(new Promise((resolve)=>{
+            const img = new Image();
+            img.onload = img.onerror = resolve;
+            img.src = layer.getTileUrl({
+                x: (x % count + count) % count,
+                y,
+                z: zoom
+            });
+        }));
+        return Promise.race([
+            Promise.all(loads),
+            new Promise((resolve)=>setTimeout(resolve, timeoutMs))
+        ]);
+    } catch (e) {
+        return Promise.resolve();
+    }
+}
 function mapFieldAccent(label, gameMode) {
     if (label === "Your Map") return "#5b8def";
     return gameMode === "computer" ? "#8b5cf6" : "#f97316";
@@ -7336,7 +7273,7 @@ class PlayMap {
         document.getElementById(this.mapId).innerHTML = `<div
         id="map"
         style="
-          background-color: #99d9f2;
+          background-color: #b8e6f7;
           width: 100vw;
           height: 100vh;
           position: fixed;
@@ -7359,12 +7296,15 @@ class PlayMap {
         function gameRules() {
             this.gameRulesFunction();
         }
-        const streetLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}");
-        const natGeoWorldMap = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/NatGeo_World_Map/MapServer/tile/{z}/{y}/{x}");
-        const openStreetMap = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png");
-        const worldTopoMap = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}");
-        const physicalMap = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}");
-        const siteliteLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}");
+        const TILE_OPTIONS = {
+            keepBuffer: 4
+        };
+        const streetLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", TILE_OPTIONS);
+        const natGeoWorldMap = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/NatGeo_World_Map/MapServer/tile/{z}/{y}/{x}", TILE_OPTIONS);
+        const openStreetMap = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", TILE_OPTIONS);
+        const worldTopoMap = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", TILE_OPTIONS);
+        const physicalMap = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}", TILE_OPTIONS);
+        const siteliteLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", TILE_OPTIONS);
         const baseMaps = {
             WorldStreetMap: streetLayer,
             NatGeoWorldMap: natGeoWorldMap,
@@ -8110,7 +8050,7 @@ class PlayMap {
         if (mapElement) mapElement.innerHTML = `<div
         id="map"
         style="
-          background-color: #99d9f2;
+          background-color: #b8e6f7;
           width: 100vw;
           height: 100vh;
           position: fixed;
@@ -8230,7 +8170,108 @@ class PlayMap {
     }
 }
 
-},{"./localization/ua.js":"3eDg2","./sfx.js":"8iT9A","./config.js":"kBqbe","./model.js":"6YxfE","./chat.js":"eqjXa","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"hEmLG":[function(require,module,exports,__globalThis) {
+},{"./localization/ua.js":"3eDg2","./sfx.js":"8iT9A","./config.js":"kBqbe","./model.js":"6YxfE","./chat.js":"eqjXa","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"77C4h":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "TEMPERATURES", ()=>TEMPERATURES);
+parcelHelpers.export(exports, "distanceKm", ()=>distanceKm);
+parcelHelpers.export(exports, "getTemperature", ()=>getTemperature);
+parcelHelpers.export(exports, "getDirection", ()=>getDirection);
+parcelHelpers.export(exports, "candidatesMatching", ()=>candidatesMatching);
+const TEMPERATURES = [
+    "burning",
+    "hot",
+    "warm",
+    "cool",
+    "cold"
+];
+const ADJACENT_REGIONS = {
+    Europe: [
+        "Asia",
+        "Africa"
+    ],
+    Asia: [
+        "Europe",
+        "Africa",
+        "Oceania"
+    ],
+    Africa: [
+        "Europe",
+        "Asia"
+    ],
+    Oceania: [
+        "Asia"
+    ],
+    Americas: [],
+    Antarctic: []
+};
+const ISLAND_BURNING_KM = 1000;
+const ARROWS = [
+    "\u2B06\uFE0F",
+    "\u2197\uFE0F",
+    "\u27A1\uFE0F",
+    "\u2198\uFE0F",
+    "\u2B07\uFE0F",
+    "\u2199\uFE0F",
+    "\u2B05\uFE0F",
+    "\u2196\uFE0F"
+];
+const DIRECTIONS = [
+    "North",
+    "North-East",
+    "East",
+    "South-East",
+    "South",
+    "South-West",
+    "West",
+    "North-West"
+];
+const toRad = (deg)=>deg * Math.PI / 180;
+const distanceKm = function(from, to) {
+    const dLat = toRad(to[0] - from[0]);
+    const dLng = toRad(to[1] - from[1]);
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(from[0])) * Math.cos(toRad(to[0])) * Math.sin(dLng / 2) ** 2;
+    return 12742 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+};
+const hasLatLng = (country)=>Array.isArray(country?.latlng) && country.latlng.length === 2;
+const getTemperature = function(guess, target) {
+    const bordersEachOther = guess.countryBorders?.includes(target.cca3) || target.countryBorders?.includes(guess.cca3);
+    if (bordersEachOther) return "burning";
+    const isIsland = !guess.countryBorders?.length || !target.countryBorders?.length;
+    if (isIsland && hasLatLng(guess) && hasLatLng(target) && distanceKm(guess.latlng, target.latlng) <= ISLAND_BURNING_KM) return "burning";
+    if (guess.countrySubregion && guess.countrySubregion === target.countrySubregion) return "hot";
+    if (guess.countryRegion && guess.countryRegion === target.countryRegion) return "warm";
+    if (ADJACENT_REGIONS[guess.countryRegion]?.includes(target.countryRegion)) return "cool";
+    return "cold";
+};
+const getDirection = function(guess, target) {
+    if (!hasLatLng(guess) || !hasLatLng(target)) return null;
+    const lat1 = toRad(guess.latlng[0]);
+    const lat2 = toRad(target.latlng[0]);
+    const dLng = toRad(target.latlng[1] - guess.latlng[1]);
+    const y = Math.sin(dLng) * Math.cos(lat2);
+    const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
+    const bearing = (Math.atan2(y, x) * (180 / Math.PI) + 360) % 360;
+    const index = Math.round(bearing / 45) % 8;
+    return {
+        arrow: ARROWS[index],
+        label: DIRECTIONS[index]
+    };
+};
+const candidatesMatching = function(candidateCodes, countries, guessCode, temperature, direction) {
+    const guess = countries[guessCode];
+    if (!guess) return candidateCodes;
+    const matching = candidateCodes.filter((code)=>{
+        const candidate = countries[code];
+        if (!candidate || code === guessCode) return false;
+        if (getTemperature(guess, candidate) !== temperature) return false;
+        if (!direction) return true;
+        return getDirection(guess, candidate)?.arrow === direction.arrow;
+    });
+    return matching.length ? matching : candidateCodes;
+};
+
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"hEmLG":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _uaJs = require("../localization/ua.js");
