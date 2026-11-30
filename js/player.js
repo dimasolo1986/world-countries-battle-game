@@ -1,5 +1,6 @@
 import { localization } from "./localization/ua.js";
 import { WORLD_MAP_BOUNDS } from "./config.js";
+import { preloadBoundsTiles } from "./playMap.js";
 import { playSfx } from "./sfx.js";
 import {
   getCountryGeo,
@@ -2125,12 +2126,17 @@ export class Player {
         const countryMarker =
           this.playMap.countryBoundariesAndMarkersLayer.markers[countryCode];
         const countryPopup = countryMarker.getPopup();
+        const countryBound =
+          this.playMap.countryBoundariesAndMarkersLayer.bounds[countryCode];
+        if (countryBound)
+          await preloadBoundsTiles(
+            this.opponentPlayer.playerMap,
+            countryBound.bounds,
+          );
         this.opponentPlayer.countryMarkersStyles[countryCode] = {
           opacity: 0,
         };
         countryMarker.setOpacity(0);
-        const countryBound =
-          this.playMap.countryBoundariesAndMarkersLayer.bounds[countryCode];
         this.opponentPlayer.openCountryPopup(countryPopup);
         const countryCoordinates = country.latlng
           ? country.latlng

@@ -4,6 +4,48 @@ import { WORLD_MAP_BOUNDS } from "./config.js";
 import * as model from "./model.js";
 import { takeChatForMap } from "./chat.js";
 
+export function preloadBoundsTiles(map, bounds, timeoutMs = 300) {
+  try {
+    let layer;
+    map.eachLayer((l) => {
+      if (l instanceof L.TileLayer) layer = l;
+    });
+    if (!layer) return Promise.resolve();
+    const maxZoom = layer.options.maxZoom ?? 18;
+    const zoom = Math.min(Math.round(map.getBoundsZoom(bounds)), maxZoom);
+    const center = map.project(L.latLngBounds(bounds).getCenter(), zoom);
+    const half = map.getSize().divideBy(2);
+    const tile = layer.getTileSize().x;
+    const count = 2 ** zoom;
+    const x0 = Math.floor((center.x - half.x) / tile) - 1;
+    const x1 = Math.floor((center.x + half.x) / tile) + 1;
+    const y0 = Math.max(0, Math.floor((center.y - half.y) / tile) - 1);
+    const y1 = Math.min(count - 1, Math.floor((center.y + half.y) / tile) + 1);
+    const loads = [];
+    for (let x = x0; x <= x1; x++) {
+      for (let y = y0; y <= y1; y++) {
+        loads.push(
+          new Promise((resolve) => {
+            const img = new Image();
+            img.onload = img.onerror = resolve;
+            img.src = layer.getTileUrl({
+              x: ((x % count) + count) % count,
+              y,
+              z: zoom,
+            });
+          }),
+        );
+      }
+    }
+    return Promise.race([
+      Promise.all(loads),
+      new Promise((resolve) => setTimeout(resolve, timeoutMs)),
+    ]);
+  } catch (e) {
+    return Promise.resolve();
+  }
+}
+
 function mapFieldAccent(label, gameMode) {
   if (label === "Your Map") return "#5b8def";
   return gameMode === "computer" ? "#8b5cf6" : "#f97316";
@@ -68,7 +110,7 @@ export class PlayMap {
     document.getElementById(this.mapId).innerHTML = `<div
         id="map"
         style="
-          background-color: #99d9f2;
+          background-color: #b8e6f7;
           width: 100vw;
           height: 100vh;
           position: fixed;
@@ -90,23 +132,30 @@ export class PlayMap {
     function gameRules() {
       this.gameRulesFunction();
     }
+    const TILE_OPTIONS = { keepBuffer: 4 };
     const streetLayer = L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+      TILE_OPTIONS,
     );
     const natGeoWorldMap = L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/NatGeo_World_Map/MapServer/tile/{z}/{y}/{x}",
+      TILE_OPTIONS,
     );
     const openStreetMap = L.tileLayer(
       "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      TILE_OPTIONS,
     );
     const worldTopoMap = L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+      TILE_OPTIONS,
     );
     const physicalMap = L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}",
+      TILE_OPTIONS,
     );
     const siteliteLayer = L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      TILE_OPTIONS,
     );
     const baseMaps = {
       WorldStreetMap: streetLayer,
@@ -897,7 +946,7 @@ export class PlayMap {
       mapElement.innerHTML = `<div
         id="map"
         style="
-          background-color: #99d9f2;
+          background-color: #b8e6f7;
           width: 100vw;
           height: 100vh;
           position: fixed;
