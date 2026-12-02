@@ -64,6 +64,18 @@ const TEMPLATES = {
     region: "Parte del mundo de {country}: {value}.",
     subregion: "Subregión de {country}: {value}.",
   },
+  pt: {
+    title: "Você sabia?",
+    capital: "{country} tem {value} como capital.",
+    population: "{country} tem cerca de {value} habitantes.",
+    area: "{country} ocupa cerca de {value} km².",
+    landlocked: "{country} não tem saída para o mar.",
+    borders: "{country} faz fronteira terrestre com {value} países.",
+    noBorders: "{country} não tem fronteiras terrestres.",
+    timezones: "{country} abrange {value} fusos horários.",
+    region: "Parte do mundo de {country}: {value}.",
+    subregion: "Sub-região de {country}: {value}.",
+  },
   it: {
     title: "Lo sapevi?",
     capital: "La capitale di {country} è {value}.",

@@ -9,7 +9,8 @@
   "scripts": {
     "start": "set PORT=5000 && parcel index.html",
     "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && parcel build index.html --dist-dir ./dist --public-url ./ --no-source-maps",
-    "deploy": "npm run build && gh-pages -d dist --cname www.countriesguesser.com"
+    "check:i18n": "node scripts/check-localization.mjs",
+    "deploy":"npm run build && gh-pages -d dist --cname www.countriesguesser.com"
   },
   "author": "Solovei Dmytro",
   "license": "ISC",
