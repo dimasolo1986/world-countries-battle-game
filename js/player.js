@@ -101,6 +101,7 @@ export class Player {
   countryUnions = [];
   hotColdHints = [];
   pendingHotColdHint = null;
+  hotColdHintShownOnce = false;
   countryCodes = [];
   countriesToGuessNext = [];
   countriesToGuess = [];
@@ -294,6 +295,7 @@ export class Player {
     this.countryCodes = [];
     this.hotColdHints = [];
     this.pendingHotColdHint = null;
+    this.hotColdHintShownOnce = false;
     this.countriesToGuessNext = [];
     this.countriesToGuess = [];
     this.alreadyGuessedCountryCodes = [];
@@ -2852,7 +2854,11 @@ export class Player {
           this.gameConfiguration.gameMode === "user"
             ? USER_HOT_COLD_CHANCE
             : USER_HOT_COLD_CHANCE_BY_DIFFICULTY[difficulty];
-        if (this.pendingHotColdHint && this.pendingHotColdHint.chance >= chance)
+        if (
+          this.pendingHotColdHint &&
+          (this.pendingHotColdHint.forceShow ||
+            this.pendingHotColdHint.chance >= chance)
+        )
           this.showHotColdHint(this.pendingHotColdHint);
         if (!this.openUserHintSelectionWindow) this.setHitTimeout();
         if (
@@ -4148,12 +4154,22 @@ export class Player {
             this.gameConfiguration.gameMode === "user"
               ? USER_HOT_COLD_CHANCE
               : USER_HOT_COLD_CHANCE_BY_DIFFICULTY[difficulty];
+          const forceShow = !!hotColdHint && !this.hotColdHintShownOnce;
           this.opponentPlayer.pendingHotColdHint = hotColdHint
-            ? { guessCode: countryCode, chance: hotColdChance, ...hotColdHint }
+            ? {
+                guessCode: countryCode,
+                chance: hotColdChance,
+                forceShow,
+                ...hotColdHint,
+              }
             : null;
-          if (this.opponentPlayer.pendingHotColdHint && hotColdChance >= chance)
+          if (
+            this.opponentPlayer.pendingHotColdHint &&
+            (forceShow || hotColdChance >= chance)
+          ) {
+            this.hotColdHintShownOnce = true;
             this.showHotColdHint(this.opponentPlayer.pendingHotColdHint);
-          else this.hideHotColdHint();
+          } else this.hideHotColdHint();
           await this.sleep(300);
           this.addCountryBoundaryFadeOut(countryCode);
           await this.sleep(FOG_DURATION_MS);
