@@ -11,6 +11,7 @@ import * as model from "./model.js";
 import { setPendingResult } from "./leaderboard.js";
 import { recordGame } from "./stats.js";
 import { pickFact } from "./funFacts.js";
+import { playResultEffect } from "./resultEffects.js";
 export class Game {
   finished = false;
   started = false;
@@ -511,6 +512,7 @@ export class Game {
     }
     this.playMap.exitFullScreen();
     showGameResultWindow();
+    playResultEffect(playerOneWon);
     this.playMap.finishGameHandler(false, deleteGameRoom);
   }
 
