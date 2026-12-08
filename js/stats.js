@@ -129,13 +129,13 @@ const appendFunFact = function (body) {
   const element = document.createElement("div");
   element.className = "stats-fun-fact";
   const text = document.createElement("span");
-  text.textContent = pickFact(codes);
+  text.replaceChildren(pickFact(codes));
   const refresh = document.createElement("button");
   refresh.type = "button";
   refresh.className = "stats-fact-refresh";
   refresh.textContent = translate("Another fact");
   refresh.addEventListener("click", () => {
-    text.textContent = pickFact(codes);
+    text.replaceChildren(pickFact(codes));
   });
   element.append(text, refresh);
   body.appendChild(element);

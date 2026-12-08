@@ -139,8 +139,8 @@ export class Game {
         hintsUsed: this.playerOne.usedHintsCount,
       });
     }
-    this.gameModalResultFunFact.textContent = pickFact(
-      missedCodes.length ? missedCodes : opponentCodes,
+    this.gameModalResultFunFact.replaceChildren(
+      pickFact(missedCodes.length ? missedCodes : opponentCodes),
     );
   }
 

@@ -15,6 +15,7 @@ const TEMPLATES = {
     timezones: "Країна {country} охоплює часових поясів: {value}.",
     region: "Частина світу країни {country}: {value}.",
     subregion: "Регіон країни {country}: {value}.",
+    flag: "Прапор країни {country} — {value}",
   },
   en: {
     title: "Did you know?",
@@ -27,6 +28,7 @@ const TEMPLATES = {
     timezones: "{country} spans {value} time zones.",
     region: "{country} is located in {value}.",
     subregion: "{country} belongs to the {value} subregion.",
+    flag: "Flag of {country} is {value}",
   },
   de: {
     title: "Wusstest du schon?",
@@ -39,6 +41,7 @@ const TEMPLATES = {
     timezones: "{country} erstreckt sich über {value} Zeitzonen.",
     region: "Weltteil von {country}: {value}.",
     subregion: "Region von {country}: {value}.",
+    flag: "Die Flagge von {country} ist {value}",
   },
   fr: {
     title: "Le saviez-vous ?",
@@ -51,6 +54,7 @@ const TEMPLATES = {
     timezones: "{country} s’étend sur {value} fuseaux horaires.",
     region: "Partie du monde de {country} : {value}.",
     subregion: "Sous-région de {country} : {value}.",
+    flag: "Le drapeau de {country} est {value}",
   },
   es: {
     title: "¿Sabías que?",
@@ -63,6 +67,7 @@ const TEMPLATES = {
     timezones: "{country} abarca {value} zonas horarias.",
     region: "Parte del mundo de {country}: {value}.",
     subregion: "Subregión de {country}: {value}.",
+    flag: "La bandera de {country} es {value}",
   },
   pt: {
     title: "Você sabia?",
@@ -75,6 +80,7 @@ const TEMPLATES = {
     timezones: "{country} abrange {value} fusos horários.",
     region: "Parte do mundo de {country}: {value}.",
     subregion: "Sub-região de {country}: {value}.",
+    flag: "A bandeira de {country} é {value}",
   },
   it: {
     title: "Lo sapevi?",
@@ -87,6 +93,7 @@ const TEMPLATES = {
     timezones: "{country} si estende su {value} fusi orari.",
     region: "Parte del mondo di {country}: {value}.",
     subregion: "Sottoregione di {country}: {value}.",
+    flag: "La bandiera di {country} è {value}",
   },
 };
 
@@ -107,6 +114,7 @@ const candidateFacts = function (country, language) {
   else if (!country.landlocked) facts.push(["noBorders", ""]);
   if (country.timezones?.length > 1)
     facts.push(["timezones", String(country.timezones.length)]);
+  if (country.flags?.webp) facts.push(["flag", country.flags.webp]);
   const names = localization[language];
   if (country.region)
     facts.push(["region", names[country.region] || country.region]);
@@ -116,19 +124,40 @@ const candidateFacts = function (country, language) {
 };
 
 export const pickFact = function (codes) {
-  if (!codes.length) return "";
+  const fragment = document.createDocumentFragment();
+  const text = pickFactParts(codes);
+  if (!text) return fragment;
+  const [before, after] = text.template.split("{value}");
+  fragment.append(before);
+  if (text.kind === "flag") {
+    const flag = document.createElement("img");
+    flag.className = "lb-flag";
+    flag.src = text.value;
+    flag.alt = "";
+    fragment.append(flag);
+  } else {
+    fragment.append(text.value);
+  }
+  fragment.append(after ?? "");
+  return fragment;
+};
+
+const pickFactParts = function (codes) {
+  if (!codes.length) return null;
   const language = model.worldCountries.language;
   const templates = TEMPLATES[language] || TEMPLATES.en;
   const code = codes[getRandomInt(0, codes.length - 1)];
   const country = COUNTRIES.find((item) => item.cca2 === code);
-  if (!country || country.name.common === "Russia") return "";
+  if (!country || country.name.common === "Russia") return null;
   const facts = candidateFacts(country, language);
-  if (facts.length === 0) return "";
+  if (facts.length === 0) return null;
   const [kind, value] = facts[getRandomInt(0, facts.length - 1)];
   const name =
     localization[language].countries[country.name.common] ||
     country.name.common;
-  return `💡 ${templates.title} ${templates[kind]
-    .replace("{country}", name)
-    .replace("{value}", value)}`;
+  return {
+    kind,
+    value,
+    template: `💡 ${templates.title} ${templates[kind].replace("{country}", name)}`,
+  };
 };
