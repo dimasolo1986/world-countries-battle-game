@@ -188,6 +188,7 @@ const init = function () {
       gameModeCheckSlider.value = "0";
       gameRoomContainer.classList.add("not-displayed");
     }
+    mainView.syncFriendModeFooter();
     const gameLogo = document.getElementById("game-logo");
     const gameLogoHeader = document.getElementById("game-logo-header");
     gameLogo.addEventListener("click", function () {

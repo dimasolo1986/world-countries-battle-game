@@ -233,6 +233,7 @@ class mainView {
           this._createGameRoomContainer.classList.remove("not-displayed");
           this._gameModeSlider.style.background = "#6495ed";
         }
+        this.syncFriendModeFooter();
       });
       this._gameModeChangeListenerAdded = true;
     }
@@ -360,11 +361,21 @@ class mainView {
     this._header.classList.remove("not-displayed");
     showMainChat();
     this._startButton.disabled = false;
+    this.syncFriendModeFooter();
   }
 
   hideMain() {
     this._parentElement.classList.add("not-displayed");
     this._parentElement.classList.remove("d-grid");
+    this.syncFriendModeFooter();
+  }
+
+  syncFriendModeFooter() {
+    document.body.classList.toggle(
+      "friend-mode-main",
+      this._gameModeSlider.value !== "0" &&
+        !this._parentElement.classList.contains("not-displayed"),
+    );
   }
 
   translateElements() {

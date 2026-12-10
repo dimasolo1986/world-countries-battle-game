@@ -200,6 +200,10 @@ class gameRulesView {
       localization[model.worldCountries.language][
         "Countries in the same alliance of countries must be united by borders. Alliances of countries must be separated from each other by at least one country's borders. An island country can only be used as an alliance with one country or as a trap country. If the player does not make an attempt to guess the opponent's country within one minute (can be changed), the turn passes to the opponent."
       ]
+    } ${
+      localization[model.worldCountries.language][
+        "Trap countries may border your alliances, but must be separated from each other by at least one country."
+      ]
     }`;
     this._gameRulesBonusCountriesDescription.textContent = `🎁 ${
       localization[model.worldCountries.language][

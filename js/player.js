@@ -89,6 +89,7 @@ export class Player {
   selectedCountryCodes = new Set();
   selectedCountryTrapCodes = new Set();
   selectedCountryNeighboursCodes = new Set();
+  selectedTrapNeighboursCodes = new Set();
   flagZoomHandlers = {};
   countries = {};
   countriesCodeMapping = {};
@@ -186,6 +187,7 @@ export class Player {
     this.selectedCountryCodes = null;
     this.selectedCountryTrapCodes = null;
     this.selectedCountryNeighboursCodes = null;
+    this.selectedTrapNeighboursCodes = null;
     this.countries = null;
     this.lastGuessedCountryCodes = null;
     this.countriesCodeMapping = null;
@@ -235,6 +237,7 @@ export class Player {
     this.selectedCountryCodes = new Set();
     this.selectedCountryTrapCodes = new Set();
     this.selectedCountryNeighboursCodes = new Set();
+    this.selectedTrapNeighboursCodes = new Set();
     this.countries = {};
     this.flagZoomHandlers = {};
     this.countriesCodeMapping = {};
@@ -2233,12 +2236,6 @@ export class Player {
               opacity: 0,
               className: countryCode,
             };
-            this.deleteCountryNeighbourBorders(
-              this.opponentPlayer,
-              country,
-              this.opponentPlayer.selectedCountryTrapCodes,
-              this.countriesNumberField,
-            );
             this.opponentPlayer.playerMap.fitBounds(WORLD_MAP_BOUNDS, {
               animate: false,
             });
@@ -2255,12 +2252,6 @@ export class Player {
                 opacity: 0,
                 className: countryCode,
               };
-              this.deleteCountryNeighbourBorders(
-                this.opponentPlayer,
-                country,
-                this.opponentPlayer.selectedCountryTrapCodes,
-                this.countriesNumberField,
-              );
             }
             this.playerAttemptToGuess = false;
             this.opponentPlayer.playerAttemptToGuess = true;
@@ -3245,12 +3236,6 @@ export class Player {
           guessedCountryAllianceHeader.classList.add("not-displayed");
           guessedCountryAlliance.style.backgroundColor = "red";
           guessedCountryAlliance.classList.remove("not-displayed");
-          this.deleteCountryNeighbourBorders(
-            this,
-            country,
-            this.selectedCountryTrapCodes,
-            this.countriesNumberField,
-          );
           this.playerAttemptToGuess = true;
           this.opponentPlayer.playerAttemptToGuess = false;
           await this.sleep(2500);
@@ -4462,6 +4447,31 @@ export class Player {
     });
   }
 
+  getBorderCodes(countryCode) {
+    return this.countries[countryCode].countryBorders
+      .map((countryBorderCode) => this.countriesCodeMapping[countryBorderCode])
+      .filter((code) => code !== undefined);
+  }
+
+  selectRandomTrapCountry() {
+    const candidates = Object.values(this.countriesCodeMapping).filter(
+      (code) =>
+        code !== "RU" &&
+        !this.selectedCountryCodes.has(code) &&
+        !this.selectedCountryTrapCodes.has(code) &&
+        !this.selectedTrapNeighboursCodes.has(code),
+    );
+    if (candidates.length === 0) return;
+    const trapCode = candidates[getRandomInt(0, candidates.length - 1)];
+    this.selectedCountryTrapCodes.add(trapCode);
+    this.getBorderCodes(trapCode).forEach((borderCode) => {
+      this.selectedTrapNeighboursCodes.add(borderCode);
+      if (!this.selectedCountryCodes.has(borderCode)) {
+        this.selectedCountryNeighboursCodes.add(borderCode);
+      }
+    });
+  }
+
   randomCountrySelection() {
     this.cleanSelection();
     this.selectRandomCountries();
@@ -4606,42 +4616,16 @@ export class Player {
       secondOneCountryUnion.forEach((countryCode, index) => {
         this.addCountryToCountryUnion(countryUnion, index, countryCode);
       });
-      const firstTrapCountry = this.selectRandomCountryUnion(
-        countriesCodeList,
-        1,
-      );
-      this.fillComputerPlayerSelectedCountries(
-        firstTrapCountry,
-        countriesCodeList,
-        true,
-      );
-      const secondTrapCountry = this.selectRandomCountryUnion(
-        countriesCodeList,
-        1,
-      );
-      this.fillComputerPlayerSelectedCountries(
-        secondTrapCountry,
-        countriesCodeList,
-        true,
-      );
-      const thirdTrapCountry = this.selectRandomCountryUnion(
-        countriesCodeList,
-        1,
-      );
-      this.fillComputerPlayerSelectedCountries(
-        thirdTrapCountry,
-        countriesCodeList,
-        true,
-      );
-      const fourthTrapCountry = this.selectRandomCountryUnion(
-        countriesCodeList,
-        1,
-      );
-      this.fillComputerPlayerSelectedCountries(
-        fourthTrapCountry,
-        countriesCodeList,
-        true,
-      );
+      for (
+        let trapIndex = 0;
+        trapIndex < this.gameConfiguration.countriesTrapNumber;
+        trapIndex++
+      ) {
+        this.selectRandomTrapCountry();
+      }
+      this.selectedCountryTrapCodes.forEach((countryCode) => {
+        this.selectedCountryNeighboursCodes.delete(countryCode);
+      });
       this.selectedCountryCodes.forEach((countryCode) => {
         if (this.selectedCountryNeighboursCodes.has(countryCode)) {
           this.selectedCountryNeighboursCodes.delete(countryCode);
@@ -4733,22 +4717,6 @@ export class Player {
 
   undoCountryUnionSelection() {
     if (this.selectedCountryTrapCodes.size > 0) {
-      const countryCodes = [...this.selectedCountryCodes].slice(0, -1);
-      let borderCodes = [];
-      countryCodes.forEach((code) => {
-        const country = this.countries[code];
-        borderCodes.push(
-          ...country.countryBorders
-            .map((countryBorderCode) => {
-              const countryCodeCc2 =
-                this.countriesCodeMapping[countryBorderCode];
-              if (countryCodeCc2) {
-                return countryCodeCc2;
-              }
-            })
-            .filter((code) => code !== undefined),
-        );
-      });
       const countryTrapCode = Array.from(this.selectedCountryTrapCodes).at(-1);
       const userSelectedCountriesPanel = document.getElementById(
         this.playerSelectedCountriesContainerId,
@@ -4793,41 +4761,50 @@ export class Player {
         ];
       const countryMarker =
         this.playMap.countryBoundariesAndMarkersLayer.markers[countryTrapCode];
-      const country = this.countries[countryTrapCode];
       this.initCountryBoundaryAndMarker(
         countryTrapCode,
         countryBoundary,
         countryMarker,
       );
-      const countryBorderCodes = country.countryBorders
-        .map((countryBorderCode) => {
-          const countryCodeCc2 = this.countriesCodeMapping[countryBorderCode];
-          if (countryCodeCc2) {
-            return countryCodeCc2;
-          }
-        })
-        .filter((code) => code !== undefined);
-      countryBorderCodes.forEach((countryBorderCode) => {
-        if (!borderCodes.includes(countryBorderCode)) {
+      const remainingTrapNeighbours = new Set();
+      this.selectedCountryTrapCodes.forEach((trapCode) => {
+        this.getBorderCodes(trapCode).forEach((code) =>
+          remainingTrapNeighbours.add(code),
+        );
+      });
+      const remainingNeighbours = new Set();
+      this.selectedCountryCodes.forEach((code) => {
+        this.getBorderCodes(code).forEach((borderCode) =>
+          remainingNeighbours.add(borderCode),
+        );
+      });
+      this.getBorderCodes(countryTrapCode).forEach((countryBorderCode) => {
+        if (!remainingTrapNeighbours.has(countryBorderCode)) {
+          this.selectedTrapNeighboursCodes.delete(countryBorderCode);
+        }
+        if (!remainingNeighbours.has(countryBorderCode)) {
           this.selectedCountryNeighboursCodes.delete(countryBorderCode);
-          const countryBoundary =
-            this.playMap.countryBoundariesAndMarkersLayer.boundaries[
-              countryBorderCode
-            ];
-          const countryMarker =
-            this.playMap.countryBoundariesAndMarkersLayer.markers[
-              countryBorderCode
-            ];
+        }
+        if (
+          !this.selectedCountryCodes.has(countryBorderCode) &&
+          !remainingTrapNeighbours.has(countryBorderCode)
+        ) {
           this.initCountryBoundaryAndMarker(
             countryBorderCode,
-            countryBoundary,
-            countryMarker,
+            this.playMap.countryBoundariesAndMarkersLayer.boundaries[
+              countryBorderCode
+            ],
+            this.playMap.countryBoundariesAndMarkersLayer.markers[
+              countryBorderCode
+            ],
           );
         }
       });
       this.playMap.setSelectedCountryFiledHtml("");
       return;
     }
+    const leavingTrapPhase =
+      this.selectedCountryCodes.size === this.gameConfiguration.countriesNumber;
     const lastSelectedCountryUnionIndex = findLastIndex(
       this.countryUnions,
       (array) => array.some((item) => item !== undefined),
@@ -5028,6 +5005,7 @@ export class Player {
       }
       this.playMap.setSelectedCountryFiledHtml("");
       this.countryUnions[lastSelectedCountryUnionIndex] = new Array(length);
+      if (leavingTrapPhase) this.finishCountriesUnionSelection();
     }
   }
 
@@ -5217,24 +5195,65 @@ export class Player {
     });
   }
 
+  enableTrapCandidates() {
+    Object.entries(
+      this.playMap.countryBoundariesAndMarkersLayer.boundaries,
+    ).forEach(([countryCode, countryBoundary]) => {
+      if (
+        this.selectedCountryCodes.has(countryCode) ||
+        this.selectedTrapNeighboursCodes.has(countryCode)
+      )
+        return;
+      if (this.selectedCountryNeighboursCodes.has(countryCode)) {
+        if (!this.playerMap.hasLayer(countryBoundary)) {
+          this.playerMap.addLayer(countryBoundary);
+        }
+        this.initCountryBoundaryAndMarker(
+          countryCode,
+          countryBoundary,
+          this.playMap.countryBoundariesAndMarkersLayer.markers[countryCode],
+        );
+      } else {
+        this.addCountryBoundaryAndMarker(countryCode, countryBoundary, 1);
+      }
+    });
+  }
+
+  disableCountryBoundaryAndMarker(countryCode) {
+    const countryBoundary =
+      this.playMap.countryBoundariesAndMarkersLayer.boundaries[countryCode];
+    const countryMarker =
+      this.playMap.countryBoundariesAndMarkersLayer.markers[countryCode];
+    this.setElementStyle(countryBoundary, {
+      weight: 1,
+      color: "grey",
+      fillColor: "grey",
+      fillOpacity: 0.3,
+      opacity: 0.6,
+      className: countryCode,
+    });
+    countryBoundary.off();
+    countryMarker.off();
+    this.playerMap.removeLayer(countryMarker);
+  }
+
+  addTrapNeighbours(trapCountryCode) {
+    this.getBorderCodes(trapCountryCode).forEach((borderCode) => {
+      this.selectedTrapNeighboursCodes.add(borderCode);
+      this.selectedCountryNeighboursCodes.add(borderCode);
+      if (!this.selectedCountryCodes.has(borderCode)) {
+        this.playerMap.addLayer(
+          this.playMap.countryBoundariesAndMarkersLayer.boundaries[borderCode],
+        );
+        this.disableCountryBoundaryAndMarker(borderCode);
+      }
+    });
+  }
+
   finishCountriesUnionSelection() {
     this.selectedCountryNeighboursCodes.forEach((countryCode) => {
       if (!this.selectedCountryCodes.has(countryCode)) {
-        const countryBoundary =
-          this.playMap.countryBoundariesAndMarkersLayer.boundaries[countryCode];
-        const countryMarker =
-          this.playMap.countryBoundariesAndMarkersLayer.markers[countryCode];
-        this.setElementStyle(countryBoundary, {
-          weight: 1,
-          color: "grey",
-          fillColor: "grey",
-          fillOpacity: 0.3,
-          opacity: 0.6,
-          className: countryCode,
-        });
-        countryBoundary.off();
-        countryMarker.off();
-        this.playerMap.removeLayer(countryMarker);
+        this.disableCountryBoundaryAndMarker(countryCode);
       }
     });
   }
@@ -5570,7 +5589,7 @@ export class Player {
         this.addNeighbourCountriesByCountryCode(countryCode);
         if (this.selectedCountryCodes.size === 20) {
           this.finishCountriesUnionSelection();
-          this.addCountryBoundariesAndMarkers(1);
+          this.enableTrapCandidates();
           this.gameMessageField.textContent = `ℹ️ ${
             localization[model.worldCountries.language][
               "Choose the first trap country"
@@ -5586,10 +5605,9 @@ export class Player {
           countryBoundary,
           "orange",
         );
-        this.addNeighbourCountriesByCountryCode(countryCode);
+        this.addTrapNeighbours(countryCode);
         if (this.selectedCountryCodes.size === 21) {
-          this.finishCountriesUnionSelection();
-          this.addCountryBoundariesAndMarkers(1);
+          this.enableTrapCandidates();
           this.gameMessageField.textContent = `ℹ️ ${
             localization[model.worldCountries.language][
               "Choose the second trap country"
@@ -5605,10 +5623,9 @@ export class Player {
           countryBoundary,
           "orange",
         );
-        this.addNeighbourCountriesByCountryCode(countryCode);
+        this.addTrapNeighbours(countryCode);
         if (this.selectedCountryCodes.size === 22) {
-          this.finishCountriesUnionSelection();
-          this.addCountryBoundariesAndMarkers(1);
+          this.enableTrapCandidates();
           this.gameMessageField.textContent = `ℹ️ ${
             localization[model.worldCountries.language][
               "Choose the third trap country"
@@ -5624,10 +5641,9 @@ export class Player {
           countryBoundary,
           "orange",
         );
-        this.addNeighbourCountriesByCountryCode(countryCode);
+        this.addTrapNeighbours(countryCode);
         if (this.selectedCountryCodes.size === 23) {
-          this.finishCountriesUnionSelection();
-          this.addCountryBoundariesAndMarkers(1);
+          this.enableTrapCandidates();
           this.gameMessageField.textContent = `ℹ️ ${
             localization[model.worldCountries.language][
               "Choose the fourth trap country"
@@ -5643,10 +5659,9 @@ export class Player {
           countryBoundary,
           "orange",
         );
-        this.addNeighbourCountriesByCountryCode(countryCode);
+        this.addTrapNeighbours(countryCode);
         if (this.selectedCountryCodes.size === 24) {
           this.finishCountriesUnionSelection();
-          this.addCountryBoundariesAndMarkers(1);
           this.gameMessageField.textContent = `ℹ️ ${
             localization[model.worldCountries.language][
               "Press 'Play' to start game!"
@@ -5658,6 +5673,7 @@ export class Player {
             if (this.selectedCountryCodes.has(trapCountryCode)) {
               this.selectedCountryCodes.delete(trapCountryCode);
             }
+            this.selectedCountryNeighboursCodes.delete(trapCountryCode);
           });
           this.selectedCountryCodes.forEach((countryCode) => {
             if (this.selectedCountryNeighboursCodes.has(countryCode)) {
@@ -6544,12 +6560,6 @@ export class Player {
               opacity: 0,
               className: countryCode,
             };
-            this.deleteCountryNeighbourBorders(
-              this,
-              country,
-              this.selectedCountryTrapCodes,
-              this.countriesNumberField,
-            );
             this.playerMap.fitBounds(WORLD_MAP_BOUNDS, {
               animate: false,
             });
@@ -6568,12 +6578,6 @@ export class Player {
                 opacity: 0,
                 className: countryCode,
               };
-              this.deleteCountryNeighbourBorders(
-                this,
-                country,
-                this.selectedCountryTrapCodes,
-                this.countriesNumberField,
-              );
             }
             this.playerMap.fitBounds(WORLD_MAP_BOUNDS, {
               animate: false,

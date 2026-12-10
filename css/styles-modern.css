@@ -572,6 +572,12 @@ footer.bg-dark > a {
   float: none !important;
 }
 
+@media (max-height: 660px) {
+  body.friend-mode-main footer {
+    display: none !important;
+  }
+}
+
 /* ─── Main config card ─────────────────────────────────────────────────────── */
 main .card {
   border: none !important;

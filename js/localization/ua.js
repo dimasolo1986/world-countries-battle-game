@@ -700,6 +700,8 @@ export const localization = {
     "Important!": "Важливо!",
     "Countries in the same alliance of countries must be united by borders. Alliances of countries must be separated from each other by at least one country's borders. An island country can only be used as an alliance with one country or as a trap country. If the player does not make an attempt to guess the opponent's country within one minute (can be changed), the turn passes to the opponent.":
       "Країни в одному альянсі країн повинні бути об'єднані кордонами. Альянси країн повинні бути відділені один від одного хоча б кордонами однієї країни. Острівна країна може використовуватись тільки в якості альянса з однієї країни або як країна-пастка. Якщо гравець не зробить спробу вгадати країну суперника на протязі однієї хвилини (можна налаштувати) - хід переходить супернику.",
+    "Trap countries may border your alliances, but must be separated from each other by at least one country.":
+      "Країни-пастки можуть межувати з вашими альянсами, але між собою мають бути відділені хоча б однією країною.",
     "Do you like Geography and Countries of the World? Visit":
       "Подобається Географія і Країни Світу? Відвідайте",
     "Country Alliance Guesser Game": "Гра Вгадай Альянси Країн",
@@ -1567,6 +1569,8 @@ export const localization = {
     "Important!": "Important!",
     "Countries in the same alliance of countries must be united by borders. Alliances of countries must be separated from each other by at least one country's borders. An island country can only be used as an alliance with one country or as a trap country. If the player does not make an attempt to guess the opponent's country within one minute (can be changed), the turn passes to the opponent.":
       "Countries in the same alliance of countries must be united by borders. Alliances of countries must be separated from each other by at least one country's borders. An island country can only be used as an alliance with one country or as a trap country. If the player does not make an attempt to guess the opponent's country within one minute (can be changed), the turn passes to the opponent.",
+    "Trap countries may border your alliances, but must be separated from each other by at least one country.":
+      "Trap countries may border your alliances, but must be separated from each other by at least one country.",
     "Do you like Geography and Countries of the World? Visit":
       "Do you like Geography and Countries of the World? Visit",
     "Country Alliance Guesser Game": "Country Alliance Guesser Game",
@@ -2524,6 +2528,8 @@ export const localization = {
     "Important!": "Wichtig!",
     "Countries in the same alliance of countries must be united by borders. Alliances of countries must be separated from each other by at least one country's borders. An island country can only be used as an alliance with one country or as a trap country. If the player does not make an attempt to guess the opponent's country within one minute (can be changed), the turn passes to the opponent.":
       "Länder innerhalb eines Länderbündnisses müssen durch Grenzen verbunden sein. Länderbündnisse müssen durch mindestens eine Landesgrenze voneinander getrennt sein. Ein Inselstaat kann nur als Bündnis mit einem Land oder als Fallenstaat verwendet werden. Versucht der Spieler nicht innerhalb einer Minute (kann geändert werden), das Land des Gegners zu erraten, geht der Zug an den Gegner über.",
+    "Trap countries may border your alliances, but must be separated from each other by at least one country.":
+      "Fallenstaaten dürfen an Ihre Bündnisse grenzen, müssen aber untereinander durch mindestens ein Land getrennt sein.",
     "Do you like Geography and Countries of the World? Visit":
       "Interessieren Sie sich für Geographie und die Länder der Welt? Besuchen Sie",
     "Country Alliance Guesser Game": "Spiel der Länderallianzen",
@@ -3276,6 +3282,8 @@ export const localization = {
       "Le temps est écoulé ! C'est au tour de votre adversaire de tenter de deviner le pays",
     "Countries in the same alliance of countries must be united by borders. Alliances of countries must be separated from each other by at least one country's borders. An island country can only be used as an alliance with one country or as a trap country. If the player does not make an attempt to guess the opponent's country within one minute (can be changed), the turn passes to the opponent.":
       "Les pays d'une même alliance doivent être unis par des frontières. Les alliances doivent être séparées par au moins une frontière. Un pays insulaire ne peut être utilisé que comme alliance avec un seul pays ou comme pays piège. Si le joueur ne tente pas de deviner le pays de son adversaire dans la minute qui suit (peut être modifié), c'est au tour de l'adversaire.",
+    "Trap countries may border your alliances, but must be separated from each other by at least one country.":
+      "Les pays pièges peuvent être frontaliers de vos alliances, mais doivent être séparés les uns des autres par au moins un pays.",
     "Do you like Geography and Countries of the World? Visit":
       "Vous aimez la géographie et les pays du monde ? Visitez",
     "Country Alliance Guesser Game": "Jeu des Alliances de Pays",
@@ -4186,6 +4194,8 @@ export const localization = {
     "Important!": "¡Importante!",
     "Countries in the same alliance of countries must be united by borders. Alliances of countries must be separated from each other by at least one country's borders. An island country can only be used as an alliance with one country or as a trap country. If the player does not make an attempt to guess the opponent's country within one minute (can be changed), the turn passes to the opponent.":
       "Los países de una misma alianza deben estar unidos por fronteras. Las alianzas deben estar separadas entre sí por al menos la frontera de un país. Un país insular sólo puede utilizarse como alianza con un solo país o como país trampa. Si el jugador no intenta adivinar el país del oponente en el plazo de un minuto (se puede cambiar), el turno pasa al oponente.",
+    "Trap countries may border your alliances, but must be separated from each other by at least one country.":
+      "Los países trampa pueden tener frontera con tus alianzas, pero deben estar separados entre sí por al menos un país.",
     "Do you like Geography and Countries of the World? Visit":
       "¿Te gusta la geografía y los países del mundo? Visita",
     "Game room was deleted or expired":
@@ -5245,6 +5255,8 @@ export const localization = {
     "Important!": "Importante!",
     "Countries in the same alliance of countries must be united by borders. Alliances of countries must be separated from each other by at least one country's borders. An island country can only be used as an alliance with one country or as a trap country. If the player does not make an attempt to guess the opponent's country within one minute (can be changed), the turn passes to the opponent.":
       "Os países de uma mesma aliança de países devem estar ligados por fronteiras. As alianças de países devem estar separadas umas das outras por pelo menos a fronteira de um país. Um país insular só pode ser usado como uma aliança de um único país ou como país-armadilha. Se o jogador não fizer uma tentativa de adivinhar o país do adversário em um minuto (pode ser alterado), a vez passa para o adversário.",
+    "Trap countries may border your alliances, but must be separated from each other by at least one country.":
+      "Os países-armadilha podem fazer fronteira com as suas alianças, mas devem estar separados uns dos outros por pelo menos um país.",
     "Do you like Geography and Countries of the World? Visit":
       "Você gosta de Geografia e dos Países do Mundo? Visite",
     "Country Alliance Guesser Game": "Jogo Country Alliance Guesser",
@@ -6108,6 +6120,8 @@ export const localization = {
     "Important!": "Importante!",
     "Countries in the same alliance of countries must be united by borders. Alliances of countries must be separated from each other by at least one country's borders. An island country can only be used as an alliance with one country or as a trap country. If the player does not make an attempt to guess the opponent's country within one minute (can be changed), the turn passes to the opponent.":
       "I paesi appartenenti alla stessa alleanza di paesi devono essere uniti dai confini. Le alleanze di paesi devono essere separate l'una dall'altra dai confini di almeno uno dei paesi. Uno stato insulare può essere utilizzato solo come alleanza con un singolo stato o come stato trappola. Se il giocatore non tenta di indovinare il paese dell'avversario entro un minuto (può essere modificato), il turno passa all'avversario.",
+    "Trap countries may border your alliances, but must be separated from each other by at least one country.":
+      "Gli stati trappola possono confinare con le tue alleanze, ma devono essere separati tra loro da almeno un paese.",
     "Country Alliance Guesser Game": "Gioco delle Alleanze tra Paesi",
     "Do you like Geography and Countries of the World? Visit":
       "Ti piace la geografia e i paesi del mondo? Visita",
