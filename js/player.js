@@ -3963,6 +3963,7 @@ export class Player {
               setTimeout(hideGameCountryAllianceGuessedWindow, 10000);
             }
             this.opponentPlayer.pendingHotColdHint = null;
+            this.hotColdHintShownOnce = false;
             this.hideHotColdHint();
             await this.sleep(1000);
             this.removeCountryBoundaryBlinking(countryCode);
