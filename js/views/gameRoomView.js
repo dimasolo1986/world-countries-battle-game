@@ -13,6 +13,44 @@ class gameRoomView {
       send: (text) => this._firebase.sendChat(text),
       isConnected: () => this._firebase.opponentConnectionState === "connected",
     });
+    window.addEventListener("resize", () => this.fitButtonRows());
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => this.fitButtonRows());
+    }
+  }
+
+  fitButtonRows() {
+    const minFontSizePx = 8;
+    document.querySelectorAll(".game-room-button-row").forEach((row) => {
+      const buttons = Array.from(row.querySelectorAll(".btn"));
+      buttons.forEach((button) => {
+        button.style.setProperty("transition", "none", "important");
+        button.style.removeProperty("font-size");
+        button.style.whiteSpace = "nowrap";
+        button.style.flex = "none";
+      });
+      if (row.clientWidth) {
+        let size = parseFloat(getComputedStyle(buttons[0]).fontSize);
+        const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+        const overflows = () =>
+          buttons.reduce(
+            (sum, button) => sum + button.getBoundingClientRect().width,
+            gap * (buttons.length - 1) + 1,
+          ) > row.getBoundingClientRect().width;
+        while (size > minFontSizePx && overflows()) {
+          size -= 0.5;
+          buttons.forEach((button) =>
+            button.style.setProperty("font-size", `${size}px`, "important"),
+          );
+        }
+      }
+      buttons.forEach((button) => {
+        button.style.removeProperty("white-space");
+        button.style.removeProperty("flex");
+        void button.offsetWidth;
+        button.style.removeProperty("transition");
+      });
+    });
   }
   _gameRoomCreateButton = document.querySelector(".create-game-room");
   _gameRoomDeleteButton = document.querySelector(".delete-game-room");
@@ -455,6 +493,7 @@ class gameRoomView {
       this._startButton.disabled = true;
     }
     this._parentElement.classList.remove("not-displayed");
+    this.fitButtonRows();
   }
 
   hideGameRoomProject() {
@@ -542,6 +581,7 @@ class gameRoomView {
         "If your browser blocks or disables WebRTC (real-time communication for the web), you will not be able to play with your friend. Try a different browser."
       ]
     }`;
+    this.fitButtonRows();
   }
 }
 
