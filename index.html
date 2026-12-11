@@ -39,7 +39,7 @@
     <link rel="preload" href="poppins-latin-700-normal.0ebdad10.woff2" as="font" type="font/woff2" crossorigin="">
     <link href="world-countries-battle-game.a8c5508a.css" rel="stylesheet">
     <link rel="icon" type="image/png" sizes="32x32" href="globe.06161c78.png">
-    <link href="world-countries-battle-game.5296391c.css" rel="stylesheet">
+    <link href="world-countries-battle-game.d5359768.css" rel="stylesheet">
     <link rel="stylesheet" href="world-countries-battle-game.33176977.css">
     <link rel="stylesheet" href="world-countries-battle-game.12c12642.css">
     <link rel="stylesheet" href="world-countries-battle-game.54f3b4b9.css">
@@ -575,13 +575,16 @@
             <span style="margin-left:2px">×</span>
             <span>4</span>
           </div>
-          <div style="font-size:.8rem">
+          <div class="game-room-config-grid config-grid-compact" style="font-size:.8rem">
+            <div class="game-room-config-cell">
             <label for="only-independent-countries-select">🌍</label>
             <select class="form-select form-select-sm" title="Countries" name="only-independent-countries-select" id="only-independent-countries-select" style="cursor:pointer;background-size:10px 10px;width:-webkit-fit-content;width:fit-content;padding:0 1.6rem 0 .3rem;font-size:.75rem;font-weight:500;display:inline-block">
   <option value="Independent Countries" selected="">Independent Countries</option>
   <option value="All Countries">All Countries</option>
 </select>
-            <label style="margin-left:10px" for="time-select">⏱️</label>
+            </div>
+            <div class="game-room-config-cell">
+            <label for="time-select">⏱️</label>
 <select class="form-select form-select-sm" title="Time per Guess, seconds" name="time-select" id="time-select" style="cursor:pointer;background-size:10px 10px;width:-webkit-fit-content;width:fit-content;padding:0 1.6rem 0 .3rem;font-size:.75rem;font-weight:500;display:inline-block">
   <option value="0">-</option>
   <option value="15">15</option>
@@ -589,7 +592,8 @@
   <option value="45">45</option>
   <option selected="" value="60">60</option>
 </select>
-<div style="margin-top:10px">
+            </div>
+            <div class="game-room-config-cell">
    <label for="hint-types-select">💡</label>
             <select class="form-select form-select-sm" title="Hints" name="hint-types-select" id="hint-types-select" style="cursor:pointer;background-size:10px 10px;width:-webkit-fit-content;width:fit-content;padding:0 1.6rem 0 .3rem;font-size:.75rem;font-weight:500;display:inline-block">
   <option value="All Hints" selected="">All Hints</option>
@@ -598,7 +602,9 @@
   <option value="Choose Hints">Choose Hints</option>
   <option value="No Hints">No Hints</option>
 </select>
- <label style="margin-left:25px" for="bonus-countries-select">🎁</label>
+            </div>
+            <div class="game-room-config-cell">
+ <label for="bonus-countries-select">🎁</label>
             <select class="form-select form-select-sm" title="Bonus Countries" name="bonus-countries-select" id="bonus-countries-select" style="cursor:pointer;background-size:10px 10px;width:-webkit-fit-content;width:fit-content;padding:0 1.6rem 0 .3rem;font-size:.75rem;font-weight:500;display:inline-block">
   <option value="0">0</option>
  <option value="5">5</option>
@@ -650,25 +656,30 @@
       <div id="playMap" style="background-color:#99d9f2;width:100vw;height:100vh;position:fixed"></div>
     </div>
     <div id="create-game-room-page" class="container-fluid px-4 not-displayed" style="color:#000;text-align:justify;scrollbar-width:thin;background:#f8f8ff;height:100vh;font-family:Cambria,Cochin,Georgia,Times,Times New Roman,serif;overflow:auto;box-shadow:inset 0 30px 60px -12px #32325d61,inset 0 18px 36px -18px #00000061">
-      <div class="text-center" style="font-size:.9rem">
+      <div class="text-center game-room-column" style="font-size:.9rem">
         <button type="button" class="btn btn-sm btn-warning return-game-room" style="margin-top:10px;margin-bottom:5px;font-size:.8rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
           BACK TO MAIN PAGE
         </button>
-        <div class="game-room-instructions-text" style="color:#000;text-align:justify;margin-top:5px;font-size:.9rem">
-          <span id="game-room-instruction-header" style="font-weight:700">📜 Instructions.</span>&nbsp;<span id="game-room-instruction-text">To play with your friend, you need: 1. Choose the desired game configuration, whether you want to guess countries and alliances of countries from all over the world or only independent ones, receive all or only text clues (country name, country capital, region, subregion) or visual clues (country coat of arms, country flag, country's outline on map, photo from country) or choose the hints yourself during the game, time (in seconds) to try to guess the opponent's country, number of bonus countries. You can do this on this page or on the main page (after creating a game room, you will not be able to change this setting). 2. Create a game room and a link to the game for your friend by clicking the 'Create Game Room' button. 3. Copy the game link by clicking the 'Copy Link' button and send it to your friend or share the game link by clicking the 'Share Link With Friend' button. 4. After completing a game or several games, you can delete the game room by clicking the 'Delete Game Room' button (after deleting the game room, your friend will no longer be able to use the game link to play with you).</span> <span style="font-weight:700" class="game-room-important"> ℹ️ Important!</span>&nbsp;
+        <details class="game-room-instructions-text" style="color:#000;text-align:justify;margin-top:10px;margin-bottom:10px;font-size:.9rem">
+          <summary class="game-room-instructions-toggle"><span id="game-room-instruction-header" style="font-weight:700">📜 Instructions.</span></summary>
+          <span id="game-room-instruction-text">To play with your friend, you need: 1. Choose the desired game configuration, whether you want to guess countries and alliances of countries from all over the world or only independent ones, receive all or only text clues (country name, country capital, region, subregion) or visual clues (country coat of arms, country flag, country's outline on map, photo from country) or choose the hints yourself during the game, time (in seconds) to try to guess the opponent's country, number of bonus countries. You can do this on this page or on the main page (after creating a game room, you will not be able to change this setting). 2. Create a game room and a link to the game for your friend by clicking the 'Create Game Room' button. 3. Copy the game link by clicking the 'Copy Link' button and send it to your friend or share the game link by clicking the 'Share Link With Friend' button. 4. After completing a game or several games, you can delete the game room by clicking the 'Delete Game Room' button (after deleting the game room, your friend will no longer be able to use the game link to play with you).</span> <span style="font-weight:700" class="game-room-important"> ℹ️ Important!</span>&nbsp;
         <span class="game-room-important-description">If your browser blocks or disables WebRTC (real-time communication for the web), you will not be able to play with your friend. Try a different browser.
         </span>
-        </div>
-        <h6 id="game-configuration-header-game-room" class="card-subtitle mb-2" style="color:green;margin-top:5px;font-size:.85rem;font-weight:700">
-            <span>⚙️</span><span class="config-heading-badge">Game Configuration</span><span>⚙️</span>
+        </details>
+        <div class="game-room-card">
+        <h6 id="game-configuration-header-game-room" class="card-subtitle mb-3" style="color:green;margin-top:5px;font-size:.85rem;font-weight:700">
+          <span>⚙️</span><span class="config-heading-badge">Game Configuration</span><span>⚙️</span>
           </h6>
-          <div style="font-size:.8rem">
+          <div class="game-room-config-grid" style="font-size:.8rem">
+            <div class="game-room-config-cell">
             <label for="only-independent-countries-game-room-select">🌍</label>
             <select class="form-select form-select-sm" title="Countries" name="only-independent-countries-game-room-select" id="only-independent-countries-game-room-select" style="cursor:pointer;background-size:10px 10px;width:-webkit-fit-content;width:fit-content;padding:0 1.6rem 0 .3rem;font-size:.75rem;font-weight:500;display:inline-block">
   <option value="Independent Countries" selected="">Independent Countries</option>
   <option value="All Countries">All Countries</option>
 </select>
-             <label style="margin-left:10px" for="time-select-game-room">⏱️</label>
+            </div>
+            <div class="game-room-config-cell">
+             <label for="time-select-game-room">⏱️</label>
 <select class="form-select form-select-sm" title="Time per Guess, seconds" name="time-select-game-room" id="time-select-game-room" style="cursor:pointer;background-size:12px 12px;width:-webkit-fit-content;width:fit-content;padding:0 2rem 0 .3rem;font-size:.8rem;font-weight:500;display:inline-block">
   <option value="0">-</option>
   <option value="15">15</option>
@@ -676,7 +687,8 @@
   <option value="45">45</option>
   <option selected="" value="60">60</option>
 </select>
-<div style="margin-top:10px">
+            </div>
+            <div class="game-room-config-cell">
    <label for="hint-types-game-room-select">💡</label>
             <select class="form-select form-select-sm" title="Hints" name="hint-types-game-room-select" id="hint-types-game-room-select" style="cursor:pointer;background-size:10px 10px;width:-webkit-fit-content;width:fit-content;padding:0 1.6rem 0 .3rem;font-size:.75rem;font-weight:500;display:inline-block">
   <option value="All Hints" selected="">All Hints</option>
@@ -685,7 +697,9 @@
   <option value="Choose Hints">Choose Hints</option>
   <option value="No Hints">No Hints</option>
 </select>
-<label style="margin-left:15px" for="bonus-countries-game-room-select">🎁</label>
+            </div>
+            <div class="game-room-config-cell">
+<label for="bonus-countries-game-room-select">🎁</label>
             <select class="form-select form-select-sm" title="Bonus Countries" name="bonus-countries-game-room-select" id="bonus-countries-game-room-select" style="cursor:pointer;background-size:10px 10px;width:-webkit-fit-content;width:fit-content;padding:0 1.6rem 0 .3rem;font-size:.75rem;font-weight:500;display:inline-block">
   <option value="0">0</option>
   <option value="5">5</option>
@@ -694,35 +708,36 @@
 </select>
 </div>
           </div>
-        <p class="game-room-create-delete" style="margin-top:10px;margin-bottom:7px">
+        </div>
+        <div class="game-room-card game-room-create-delete">
+          <div class="game-room-button-row">
           <button type="button" class="btn btn-sm btn-success create-game-room" style="--bs-btn-padding-y:.2rem;--bs-btn-padding-x:.2rem;margin-right:10px;font-size:.7rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
             🎮 Create Game Room
           </button>
           <button disabled="" type="button" class="btn btn-sm btn-danger delete-game-room" style="--bs-btn-padding-y:.2rem;--bs-btn-padding-x:.2rem;font-size:.7rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
             🗑️ Delete Game Room
           </button>
-          </p><div>
-              <div id="gameRoomLoaderSpinner" class="text-center not-displayed text-success">
+          </div>
+              <div id="gameRoomLoaderSpinner" class="text-center not-displayed text-success" style="margin-top:8px">
               <div class="spinner-border" style="color:green" role="status">
                 <span class="visually-hidden">Loading...</span>
               </div>
             </div>
-            <div>
-               
+            <div style="margin-top:8px">
             <label for="roomIdInput" id="game-link-for-friend-label" style="color:#000;font-size:.6rem;font-weight:bolder">Game Link For Friend</label>
             </div>
             <input id="roomIdInput" class="room-id-input form-control  text-center" placeholder="Click 'Create Game Room' to generate game link" readonly="" aria-readonly="true" style="field-sizing:content;white-space:nowrap;text-overflow:ellipsis;width:50%;padding:.25rem;font-size:.65rem;display:inline-block;overflow:hidden">
           <div id="copy-to-clipboard-label" style="font-size:.6rem;font-weight:700"></div>
-        </div>
-        <p></p>
-        <p class="game-room-heading" style="margin-top:10px;margin-bottom:10px">
+          <div class="game-room-link-actions game-room-button-row">
         <button disabled="" type="button" class="btn btn-sm btn-info copy-to-clipboard-link" style="--bs-btn-padding-y:.2rem;--bs-btn-padding-x:.2rem;margin-right:10px;font-size:.7rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
             📋 Copy Link
           </button>
           <button disabled="" type="button" class="btn btn-sm btn-warning share-game-room" style="--bs-btn-padding-y:.2rem;--bs-btn-padding-x:.2rem;font-size:.7rem;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f">
             🔗 Share Link With Friend
           </button>
-          </p><div> <button id="start-button-game-room" style="--bs-btn-padding-y:.2rem;--bs-btn-padding-x:.2rem;width:200px;margin-top:5px;font-family:Cambria,Cochin,Georgia,Times,Times New Roman,serif;font-size:1.2rem;font-weight:700;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" class="btn btn-danger mb-2">
+          </div>
+        </div>
+          <div> <button id="start-button-game-room" style="--bs-btn-padding-y:.2rem;--bs-btn-padding-x:.2rem;width:200px;margin-top:5px;font-family:Cambria,Cochin,Georgia,Times,Times New Roman,serif;font-size:1.2rem;font-weight:700;box-shadow:0 2px 5px #00000080,inset 0 2px 10px #0000001f" class="btn btn-danger mb-2">
            <div id="startLoaderSpinnerGameRoom" class="text-center text-light not-displayed">
               <div class="spinner-border spinner-border-sm" role="status">
                 <span class="visually-hidden">Loading...</span>
@@ -730,7 +745,6 @@
             </div>
             <span id="startButtonTextGameRoom">START</span>
           </button></div>
-        <p></p>
       </div>
     </div>
     <div id="donate-author-page" class="container-fluid px-4 not-displayed" style="color:#6495ed;text-align:justify;scrollbar-width:thin;background:#f8f8ff;height:100vh;font-family:Cambria,Cochin,Georgia,Times,Times New Roman,serif;overflow:auto;box-shadow:inset 0 30px 60px -12px #32325d61,inset 0 18px 36px -18px #00000061">
@@ -1008,7 +1022,7 @@
     <script defer="" src="world-countries-battle-game.70d26ea5.js"></script>
     <script type="module" src="world-countries-battle-game.b6349f76.js"></script>
     <script type="module" src="world-countries-battle-game.cab0a737.js"></script>
-    <script type="module" src="world-countries-battle-game.ab7af5ea.js"></script>
+    <script type="module" src="world-countries-battle-game.e7db3b4a.js"></script>
     <script type="module" src="world-countries-battle-game.f9bfa05d.js"></script>
     <script type="module" src="world-countries-battle-game.097de5f3.js"></script>
   
