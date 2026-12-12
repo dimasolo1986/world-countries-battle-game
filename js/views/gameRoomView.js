@@ -17,6 +17,20 @@ class gameRoomView {
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => this.fitButtonRows());
     }
+    this._gameRoomInstructionHeader
+      ?.closest("details")
+      ?.addEventListener("toggle", () => this.updateInstructionHeader());
+  }
+
+  updateInstructionHeader() {
+    const header = this._gameRoomInstructionHeader;
+    if (!header) return;
+    const key = header.closest("details")?.open
+      ? "Hide Instructions"
+      : "Show Instructions";
+    header.textContent = `📜 ${
+      localization[model.worldCountries.language]?.[key] ?? key
+    }`;
   }
 
   fitButtonRows() {
@@ -562,9 +576,7 @@ class gameRoomView {
       option.textContent =
         localization[model.worldCountries.language][option.value];
     });
-    this._gameRoomInstructionHeader.textContent = `📜 ${
-      localization[model.worldCountries.language]["Instructions."]
-    }`;
+    this.updateInstructionHeader();
     this._startButtonText.textContent = `${
       localization[model.worldCountries.language]["START"]
     }`;

@@ -633,6 +633,8 @@ export const localization = {
     "To clear the last selected country alliance, click":
       "Щоб очистити останній вибраний альянс країн, натисніть",
     "Instructions.": "Інструкція.",
+    "Show Instructions": "Показати інструкцію",
+    "Hide Instructions": "Сховати інструкцію",
     "Undo Last Country Alliance Selection":
       "Скасувати Останній Вибір Альянсу Країн",
     "To play with your friend, you need: 1. Choose the desired game configuration, whether you want to guess countries and alliances of countries from all over the world or only independent ones, receive all or only text clues (country name, country capital, region, subregion) or visual clues (country coat of arms, country flag, country's outline on map, photo from country) or choose the hints yourself during the game, time (in seconds) to try to guess the opponent's country, number of bonus countries. You can do this on this page or on the main page (after creating a game room, you will not be able to change this setting). 2. Create a game room and a link to the game for your friend by clicking the 'Create Game Room' button. 3. Copy the game link by clicking the 'Copy Link' button and send it to your friend or share the game link by clicking the 'Share Link With Friend' button. 4. After completing a game or several games, you can delete the game room by clicking the 'Delete Game Room' button (after deleting the game room, your friend will no longer be able to use the game link to play with you).":
@@ -1524,6 +1526,8 @@ export const localization = {
     "To clear the last selected country alliance, click":
       "To clear the last selected country alliance, click",
     "Instructions.": "Instructions.",
+    "Show Instructions": "Show Instructions",
+    "Hide Instructions": "Hide Instructions",
     "Undo Last Country Alliance Selection":
       "Undo Last Country Alliance Selection",
     "To play with your friend, you need: 1. Choose the desired game configuration, whether you want to guess countries and alliances of countries from all over the world or only independent ones, receive all or only text clues (country name, country capital, region, subregion) or visual clues (country coat of arms, country flag, country's outline on map, photo from country) or choose the hints yourself during the game, time (in seconds) to try to guess the opponent's country, number of bonus countries. You can do this on this page or on the main page (after creating a game room, you will not be able to change this setting). 2. Create a game room and a link to the game for your friend by clicking the 'Create Game Room' button. 3. Copy the game link by clicking the 'Copy Link' button and send it to your friend or share the game link by clicking the 'Share Link With Friend' button. 4. After completing a game or several games, you can delete the game room by clicking the 'Delete Game Room' button (after deleting the game room, your friend will no longer be able to use the game link to play with you).":
@@ -2461,6 +2465,8 @@ export const localization = {
     "To clear the last selected country alliance, click":
       "Um das zuletzt ausgewählte Länderbündnis zu löschen, klicken Sie hier",
     "Instructions.": "Anweisungen.",
+    "Show Instructions": "Anweisungen anzeigen",
+    "Hide Instructions": "Anweisungen ausblenden",
     "Undo Last Country Alliance Selection":
       "Letzte Länderallianzauswahl rückgängig machen",
     "Play With A Friend Mode": "Mit einem Freund spielen-Modus",
@@ -3400,6 +3406,8 @@ export const localization = {
     "Delete Game Room": "Supprimer la salle de jeux",
     "Game Link For Friend": "Lien de jeu pour un ami",
     "Instructions.": "Instructions.",
+    "Show Instructions": "Afficher les instructions",
+    "Hide Instructions": "Masquer les instructions",
     "Undo Last Country Alliance Selection":
       "Annuler la dernière sélection d'alliance de pays",
     "The opponent gets a hint": "L'adversaire reçoit un indice",
@@ -4478,6 +4486,8 @@ export const localization = {
     "To select alliances of countries randomly, click":
       "Para seleccionar alianzas de países al azar, haga clic",
     "Instructions.": "Instrucciones.",
+    "Show Instructions": "Mostrar instrucciones",
+    "Hide Instructions": "Ocultar instrucciones",
     "Undo Last Country Alliance Selection":
       "Deshacer la última selección de alianza de países",
     "To play with your friend, you need: 1. Choose the desired game configuration, whether you want to guess countries and alliances of countries from all over the world or only independent ones, receive all or only text clues (country name, country capital, region, subregion) or visual clues (country coat of arms, country flag, country's outline on map, photo from country) or choose the hints yourself during the game, time (in seconds) to try to guess the opponent's country, number of bonus countries. You can do this on this page or on the main page (after creating a game room, you will not be able to change this setting). 2. Create a game room and a link to the game for your friend by clicking the 'Create Game Room' button. 3. Copy the game link by clicking the 'Copy Link' button and send it to your friend or share the game link by clicking the 'Share Link With Friend' button. 4. After completing a game or several games, you can delete the game room by clicking the 'Delete Game Room' button (after deleting the game room, your friend will no longer be able to use the game link to play with you).":
@@ -5209,6 +5219,8 @@ export const localization = {
     "To clear the last selected country alliance, click":
       "Para limpar a última aliança de países selecionada, clique em",
     "Instructions.": "Instruções.",
+    "Show Instructions": "Mostrar instruções",
+    "Hide Instructions": "Ocultar instruções",
     "Undo Last Country Alliance Selection":
       "Desfazer a Última Seleção de Aliança de Países",
     "To play with your friend, you need: 1. Choose the desired game configuration, whether you want to guess countries and alliances of countries from all over the world or only independent ones, receive all or only text clues (country name, country capital, region, subregion) or visual clues (country coat of arms, country flag, country's outline on map, photo from country) or choose the hints yourself during the game, time (in seconds) to try to guess the opponent's country, number of bonus countries. You can do this on this page or on the main page (after creating a game room, you will not be able to change this setting). 2. Create a game room and a link to the game for your friend by clicking the 'Create Game Room' button. 3. Copy the game link by clicking the 'Copy Link' button and send it to your friend or share the game link by clicking the 'Share Link With Friend' button. 4. After completing a game or several games, you can delete the game room by clicking the 'Delete Game Room' button (after deleting the game room, your friend will no longer be able to use the game link to play with you).":
@@ -6325,6 +6337,8 @@ export const localization = {
     "Opponent guessed all your countries:":
       "L'avversario ha indovinato tutti i tuoi paesi:",
     "Instructions.": "Istruzioni.",
+    "Show Instructions": "Mostra istruzioni",
+    "Hide Instructions": "Nascondi istruzioni",
     "Undo Last Country Alliance Selection":
       "Annullare l'ultima selezione dell'alleanza dei paesi",
     Points: "Punti",
