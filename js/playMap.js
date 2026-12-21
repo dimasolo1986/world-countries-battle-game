@@ -990,6 +990,14 @@ export class PlayMap {
 
   exitFullScreen() {
     if (this.map && this.map._isFullscreen) {
+      const control = this.map.fullscreenControl;
+      if (
+        !control._screenfull.isEnabled ||
+        control.options.forcePseudoFullscreen
+      ) {
+        control.toggleFullScreen();
+        return Promise.resolve();
+      }
       return this.map.fullscreenControl._screenfull
         .exit()
         .then(() => this.map.invalidateSize())

@@ -1704,6 +1704,15 @@ export class Player {
 
   toggleCountryPhotoFullScreen(elementId) {
     const countryPhotoContainer = document.getElementById(elementId);
+    const fullscreenEnabled =
+      document.fullscreenEnabled ||
+      document.mozFullScreenEnabled ||
+      document.webkitFullscreenEnabled ||
+      document.msFullscreenEnabled;
+    if (!fullscreenEnabled) {
+      this.toggleCountryPhotoPseudoFullScreen();
+      return;
+    }
     const fullscreenElement =
       document.fullscreenElement ||
       document.mozFullScreenElement ||
@@ -1730,6 +1739,47 @@ export class Player {
         document.msExitFullscreen();
       }
     }
+  }
+
+  toggleCountryPhotoPseudoFullScreen() {
+    const now = Date.now();
+    if (now - (this._photoPseudoFullScreenToggledAt || 0) < 300) return;
+    this._photoPseudoFullScreenToggledAt = now;
+
+    const existingOverlay = document.getElementById(
+      "country-photo-pseudo-fullscreen",
+    );
+    if (existingOverlay) {
+      existingOverlay.remove();
+      return;
+    }
+    const countryPhoto = document.getElementById("country-photo");
+    if (!countryPhoto || !countryPhoto.src) return;
+    const overlay = document.createElement("div");
+    overlay.id = "country-photo-pseudo-fullscreen";
+    const photo = document.createElement("img");
+    photo.src = countryPhoto.src;
+    photo.alt = countryPhoto.alt || "";
+    overlay.appendChild(photo);
+    const attribution = document.getElementById("country-photo-attribution");
+    if (attribution && attribution.innerHTML.trim()) {
+      const overlayAttribution = document.createElement("div");
+      overlayAttribution.className = "country-photo-pseudo-attribution";
+      overlayAttribution.innerHTML = attribution.innerHTML;
+      overlay.appendChild(overlayAttribution);
+    }
+    const closeMark = document.createElement("span");
+    closeMark.className = "country-photo-pseudo-close";
+    closeMark.textContent = "✕";
+    overlay.appendChild(closeMark);
+    overlay.addEventListener("click", () => overlay.remove());
+    const modal = document.getElementById("countryPhotoModal");
+    if (modal) {
+      modal.addEventListener("hidden.bs.modal", () => overlay.remove(), {
+        once: true,
+      });
+    }
+    document.body.appendChild(overlay);
   }
 
   createOutlineMap(hintValue, countryCode) {
