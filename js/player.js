@@ -1307,6 +1307,42 @@ export class Player {
       `<span style="display:inline-block; vertical-align:middle; width:90%; height:8px; border-radius:999px; background-color:${color}33; overflow:hidden;">` +
       `<span class="hotcold-fill" style="display:block; width:0; height:100%; border-radius:999px; background-color:${color}; transition:width 0.6s ease-out;"></span>` +
       `</span>`;
+    const angle = hint.direction?.angle;
+    const hasAngle = Number.isFinite(angle);
+    const ticks = [0, 45, 90, 135, 180, 225, 270, 315]
+      .map((deg) =>
+        deg % 90 === 0
+          ? `<line x1="20" y1="5.5" x2="20" y2="9.5" stroke="#334155" stroke-width="1.4" stroke-linecap="round" transform="rotate(${deg} 20 20)"/>`
+          : `<line x1="20" y1="6" x2="20" y2="8.5" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" transform="rotate(${deg} 20 20)"/>`,
+      )
+      .join("");
+    const compass = hasAngle
+      ? `<div style="line-height:0; margin:1px 0 2px;">` +
+        `<span style="position:relative; display:inline-block; width:26px; height:26px;">` +
+        `<svg viewBox="0 0 40 40" width="26" height="26" style="display:block;">` +
+        `<defs>` +
+        `<linearGradient id="hotcold-compass-ring" x1="0" y1="0" x2="1" y2="1">` +
+        `<stop offset="0" stop-color="#f1f5f9"/><stop offset="0.5" stop-color="#94a3b8"/><stop offset="1" stop-color="#475569"/>` +
+        `</linearGradient>` +
+        `<radialGradient id="hotcold-compass-face" cx="0.4" cy="0.35" r="0.8">` +
+        `<stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2e8f0"/>` +
+        `</radialGradient>` +
+        `</defs>` +
+        `<circle cx="20" cy="20" r="19" fill="url(#hotcold-compass-ring)"/>` +
+        `<circle cx="20" cy="20" r="19" fill="none" stroke="#334155" stroke-width="0.6"/>` +
+        `<circle cx="20" cy="20" r="16" fill="url(#hotcold-compass-face)" stroke="#64748b" stroke-width="0.6"/>` +
+        ticks +
+        `</svg>` +
+        `<svg class="hotcold-needle" viewBox="0 0 40 40" width="26" height="26" style="position:absolute; left:0; top:0; transform:rotate(${angle - 150}deg); transition:transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);">` +
+        `<polygon points="20,6 20,20 16.6,20" fill="#ef4444"/>` +
+        `<polygon points="20,6 23.4,20 20,20" fill="#b91c1c"/>` +
+        `<polygon points="20,34 20,20 16.6,20" fill="#e2e8f0"/>` +
+        `<polygon points="20,34 23.4,20 20,20" fill="#94a3b8"/>` +
+        `<circle cx="20" cy="20" r="2.3" fill="#f8fafc" stroke="#334155" stroke-width="0.8"/>` +
+        `</svg>` +
+        `</span>` +
+        `</div>`
+      : "";
     const guessName = this.countries[hint.guessCode]?.countryName;
     const guessLabel =
       localization[model.worldCountries.language]?.countries?.[guessName] ??
@@ -1317,8 +1353,9 @@ export class Player {
         `<div>${guessLabel}</div>` +
         `<div>${segments}</div>` +
         `<div style="color:${color};">${translate(`hotcold.${hint.temperature}`)}${
-          hint.direction ? ` ${hint.direction.arrow}` : ""
-        }</div>`,
+          hint.direction && !hasAngle ? ` ${hint.direction.arrow}` : ""
+        }</div>` +
+        compass,
     );
     field.style.opacity = "0.85";
     field.style.textAlign = "center";
@@ -1331,6 +1368,11 @@ export class Player {
     if (fill) {
       void fill.offsetWidth;
       fill.style.width = `${fillPercent}%`;
+    }
+    const needle = field.querySelector(".hotcold-needle");
+    if (needle) {
+      void needle.getBoundingClientRect();
+      needle.style.transform = `rotate(${angle}deg)`;
     }
   }
 

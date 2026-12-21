@@ -74,7 +74,7 @@ export const getDirection = function (guess, target) {
     Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
   const bearing = (Math.atan2(y, x) * (180 / Math.PI) + 360) % 360;
   const index = Math.round(bearing / 45) % 8;
-  return { arrow: ARROWS[index], label: DIRECTIONS[index] };
+  return { arrow: ARROWS[index], label: DIRECTIONS[index], angle: index * 45 };
 };
 
 export const candidatesMatching = function (
