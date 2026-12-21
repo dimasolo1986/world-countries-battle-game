@@ -787,6 +787,7 @@ export const localization = {
     "hotcold.warm": "Тепло",
     "hotcold.cool": "Прохолодно",
     "hotcold.cold": "Холодно",
+    "hotcold.directions": ["Пн", "ПнСх", "Сх", "ПдСх", "Пд", "ПдЗх", "Зх", "ПнЗх"],
     "Failed attempt to guess country!": "Невдала спроба вгадати країну!",
     "Press 'Play' to start game!": "Натисніть 'Грати', щоб розпочати гру!",
     "Opponent selected countries. Press 'Play' to start game!":
@@ -1659,6 +1660,7 @@ export const localization = {
     "hotcold.warm": "Warm",
     "hotcold.cool": "Cool",
     "hotcold.cold": "Cold",
+    "hotcold.directions": ["N", "NE", "E", "SE", "S", "SW", "W", "NW"],
     "Failed attempt to guess country!": "Failed attempt to guess country!",
     "Already guessed this country. Try another one!":
       "Already guessed this country. Try another one!",
@@ -2630,6 +2632,7 @@ export const localization = {
     "hotcold.warm": "Warm",
     "hotcold.cool": "Kühl",
     "hotcold.cold": "Kalt",
+    "hotcold.directions": ["N", "NO", "O", "SO", "S", "SW", "W", "NW"],
     "Failed attempt to guess country!":
       "Versuch, das Land zu erraten, fehlgeschlagen!",
     "You guessed": "Sie haben es erraten",
@@ -3552,6 +3555,7 @@ export const localization = {
     "hotcold.warm": "Tiède",
     "hotcold.cool": "Frais",
     "hotcold.cold": "Froid",
+    "hotcold.directions": ["N", "NE", "E", "SE", "S", "SO", "O", "NO"],
     "Failed attempt to guess country!":
       "La tentative de deviner le pays a échoué!",
     "You guessed": "Vous l'avez deviné",
@@ -4441,6 +4445,7 @@ export const localization = {
     "hotcold.warm": "Templado",
     "hotcold.cool": "Fresco",
     "hotcold.cold": "Frío",
+    "hotcold.directions": ["N", "NE", "E", "SE", "S", "SO", "O", "NO"],
     "Failed attempt to guess country!": "¡Intento fallido de adivinar el país!",
     "You guessed": "Lo adivinaste",
     "by the hint": "con la ayuda de una pista",
@@ -5351,6 +5356,7 @@ export const localization = {
     "hotcold.warm": "Morno",
     "hotcold.cool": "Fresco",
     "hotcold.cold": "Frio",
+    "hotcold.directions": ["N", "NE", "E", "SE", "S", "SO", "O", "NO"],
     "Failed attempt to guess country!":
       "Tentativa fracassada de adivinhar o país!",
     "Already guessed this country. Try another one!":
@@ -6314,6 +6320,7 @@ export const localization = {
     "hotcold.warm": "Tiepido",
     "hotcold.cool": "Fresco",
     "hotcold.cold": "Freddo",
+    "hotcold.directions": ["N", "NE", "E", "SE", "S", "SO", "O", "NO"],
     "Failed attempt to guess country!":
       "Tentativo fallito di indovinare il paese!",
     "You guessed": "Hai indovinato",

@@ -47,6 +47,14 @@ const HOT_COLD_COLORS = {
   cold: "#5c6bc0",
 };
 
+const HOT_COLD_ICONS = {
+  burning: "🔥",
+  hot: "🌶️",
+  warm: "☀️",
+  cool: "🍃",
+  cold: "❄️",
+};
+
 const HINT_BONUS_POINTS = {
   CountryPhoto: 50,
   CoatOfArms: 30,
@@ -1317,8 +1325,9 @@ export class Player {
       )
       .join("");
     const compass = hasAngle
-      ? `<div style="line-height:0; margin:1px 0 2px;">` +
-        `<span style="position:relative; display:inline-block; width:26px; height:26px;">` +
+      ? `<div style="display:flex; align-items:center; line-height:1; margin:1px 0 2px;">` +
+        `<span style="flex:1 1 0; min-width:0; text-align:center; font-size:0.8rem;">${HOT_COLD_ICONS[hint.temperature] ?? ""}</span>` +
+        `<span style="position:relative; flex:none; width:26px; height:26px;">` +
         `<svg viewBox="0 0 40 40" width="26" height="26" style="display:block;">` +
         `<defs>` +
         `<linearGradient id="hotcold-compass-ring" x1="0" y1="0" x2="1" y2="1">` +
@@ -1341,6 +1350,7 @@ export class Player {
         `<circle cx="20" cy="20" r="2.3" fill="#f8fafc" stroke="#334155" stroke-width="0.8"/>` +
         `</svg>` +
         `</span>` +
+        `<span style="flex:1 1 0; min-width:0; text-align:center; white-space:nowrap; padding-bottom:1px; font-size:0.62rem; font-weight:700; color:${color};">${translate("hotcold.directions")?.[angle / 45] ?? ""}</span>` +
         `</div>`
       : "";
     const guessName = this.countries[hint.guessCode]?.countryName;
@@ -1349,7 +1359,7 @@ export class Player {
       guessName ??
       "";
     this.playMap.setSelectedCountryFiledHtml(
-      `<div style="font-size:0.75rem; color:green;">${"🧭 " + localization[model.worldCountries.language]["Compass"] + " 🧭"}</div>` +
+      `<div style="font-size:0.75rem; color:green;">${localization[model.worldCountries.language]["Compass"]}</div>` +
         `<div>${guessLabel}</div>` +
         `<div>${segments}</div>` +
         `<div style="color:${color};">${translate(`hotcold.${hint.temperature}`)}${
