@@ -3,6 +3,7 @@ import { isSoundEnabled, setSoundEnabled } from "./sfx.js";
 import { WORLD_MAP_BOUNDS } from "./config.js";
 import * as model from "./model.js";
 import { takeChatForMap } from "./chat.js";
+import { watchScoreField } from "./scorePopup.js";
 
 export function preloadBoundsTiles(map, bounds, timeoutMs = 700) {
   try {
@@ -245,6 +246,7 @@ export class PlayMap {
         playerOneScoreField.textContent = "🏅 0";
         playerOneScoreField.title =
           localization[model.worldCountries.language]["Score"];
+        watchScoreField(playerOneScoreField);
         return playerOneScoreField;
       },
       onRemove: function (map) {},
@@ -852,6 +854,7 @@ export class PlayMap {
         playerTwoScoreField.textContent = "🏅 0";
         playerTwoScoreField.title =
           localization[model.worldCountries.language]["Score"];
+        watchScoreField(playerTwoScoreField);
         return playerTwoScoreField;
       },
       onRemove: function (map) {},
@@ -1072,10 +1075,84 @@ export class PlayMap {
     const mapField = document.getElementById("map-field");
     mapField.textContent =
       "🗺️ " + localization[model.worldCountries.language][label];
-    mapField.style.borderBottomColor = mapFieldAccent(
-      label,
-      this.gameConfiguration.gameMode,
-    );
+    const accent = mapFieldAccent(label, this.gameConfiguration.gameMode);
+    mapField.style.borderBottomColor = accent;
+    this.setTurnFrame(accent, label !== "Your Map");
+  }
+
+  setTurnFrame(accent, playerTurn) {
+    try {
+      const container = this.map.getContainer();
+      let frame = document.getElementById("turn-frame");
+      if (!frame || !container.contains(frame)) {
+        frame = document.createElement("div");
+        frame.id = "turn-frame";
+        frame.style.cssText =
+          "position:absolute; top:0; left:0; right:0; bottom:0; " +
+          "pointer-events:none; z-index:640; transition:box-shadow 0.4s ease;";
+        container.appendChild(frame);
+      }
+      const changed = this.turnFrameAccent !== accent;
+      this.turnFrameAccent = accent;
+      this.turnFramePlayerTurn = playerTurn;
+      this.setTurnFrameUrgent(false);
+      const reducedMotion = window.matchMedia?.(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      if (
+        changed &&
+        playerTurn &&
+        !reducedMotion &&
+        typeof frame.animate === "function"
+      ) {
+        frame.animate(
+          [
+            {
+              boxShadow: `inset 0 0 0 3px ${accent}, inset 0 0 18px ${accent}66`,
+            },
+            {
+              boxShadow: `inset 0 0 0 7px ${accent}, inset 0 0 70px ${accent}cc`,
+              offset: 0.3,
+            },
+            {
+              boxShadow: `inset 0 0 0 3px ${accent}, inset 0 0 18px ${accent}66`,
+            },
+          ],
+          { duration: 900, easing: "ease-out" },
+        );
+      }
+    } catch (err) {}
+  }
+
+  setTurnFrameUrgent(urgent) {
+    try {
+      const frame = document.getElementById("turn-frame");
+      if (!frame) return;
+      if (this.turnFrameUrgentAnimation) {
+        this.turnFrameUrgentAnimation.cancel();
+        this.turnFrameUrgentAnimation = null;
+      }
+      this.turnFrameUrgent = urgent;
+      if (urgent) {
+        frame.style.boxShadow =
+          "inset 0 0 0 3px #dc2626, inset 0 0 32px #dc262699";
+        const reducedMotion = window.matchMedia?.(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        if (!reducedMotion && typeof frame.animate === "function") {
+          this.turnFrameUrgentAnimation = frame.animate(
+            [{ opacity: 1 }, { opacity: 0.35 }, { opacity: 1 }],
+            { duration: 1000, iterations: Infinity, easing: "ease-in-out" },
+          );
+        }
+        return;
+      }
+      const accent = this.turnFrameAccent;
+      if (!accent) return;
+      frame.style.boxShadow = this.turnFramePlayerTurn
+        ? `inset 0 0 0 3px ${accent}, inset 0 0 18px ${accent}66`
+        : `inset 0 0 0 2px ${accent}99`;
+    } catch (err) {}
   }
 
   showMapElement(elementId) {

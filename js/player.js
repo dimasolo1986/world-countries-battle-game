@@ -2,6 +2,8 @@ import { localization } from "./localization/ua.js";
 import { WORLD_MAP_BOUNDS } from "./config.js";
 import { preloadBoundsTiles } from "./playMap.js";
 import { playSfx } from "./sfx.js";
+import { markScoreOrigin } from "./scorePopup.js";
+import { vibrate } from "./haptics.js";
 import {
   getCountryGeo,
   getCountryBounds,
@@ -416,6 +418,8 @@ export class Player {
     if (countryBoundary) {
       countryBoundary.classList.add("blinking");
       playSfx(effect);
+      vibrate(effect);
+      markScoreOrigin(this.playerMap.getContainer(), countryBoundary);
       if (effect === "trap") this.spawnTrapShockwave(countryBoundary);
       else if (effect === "bonus") this.spawnBonusSparkles(countryBoundary);
       else if (effect === "hit") this.spawnLightningStrike(countryBoundary);
@@ -500,6 +504,18 @@ export class Player {
       const cx = center.x - containerRect.left;
       const cy = center.y - containerRect.top;
       const reach = Math.max(90, Math.min(320, geometry.screenSize * 1.2));
+      geometry.container.animate(
+        [
+          { transform: "translate(0,0)" },
+          { transform: "translate(-6px,2px)" },
+          { transform: "translate(5px,-3px)" },
+          { transform: "translate(-4px,-2px)" },
+          { transform: "translate(3px,2px)" },
+          { transform: "translate(-2px,1px)" },
+          { transform: "translate(0,0)" },
+        ],
+        { duration: 420, easing: "ease-out" },
+      );
 
       [0, 140].forEach((delay) => {
         this.playEffectElement(
@@ -545,6 +561,45 @@ export class Player {
           { duration: 500 + Math.random() * 300, easing: "ease-out" },
         );
       }
+    } catch (err) {}
+  }
+
+  spawnAllianceGlow(countryUnionIndex) {
+    vibrate("alliance");
+    try {
+      const countryUnion = this.countryUnions[countryUnionIndex];
+      if (!countryUnion) return;
+      countryUnion.forEach((countryObject, index) => {
+        const countryBoundary = document.querySelector(
+          `.${Object.keys(countryObject)[0]}`,
+        );
+        if (!countryBoundary) return;
+        const geometry = this.getCountryEffectGeometry(countryBoundary);
+        if (!geometry) return;
+        const { containerRect } = geometry;
+        const center = geometry.centerPoint();
+        const cx = center.x - containerRect.left;
+        const cy = center.y - containerRect.top;
+        const size = Math.max(70, Math.min(240, geometry.screenSize * 1.3));
+        [0, 220].forEach((delay) => {
+          this.playEffectElement(
+            geometry,
+            `left:${cx - size / 2}px; top:${cy - size / 2}px; width:${size}px; height:${size}px; ` +
+              "border-radius:50%; background:radial-gradient(circle, rgba(250,204,21,0) 48%, " +
+              "rgba(250,204,21,0.9) 58%, rgba(245,158,11,0.4) 66%, rgba(245,158,11,0) 72%);",
+            [
+              { opacity: 0, transform: "scale(0.15)" },
+              { opacity: 1, transform: "scale(0.45)", offset: 0.2 },
+              { opacity: 0, transform: "scale(1)" },
+            ],
+            {
+              duration: 1100,
+              delay: 250 + index * 120 + delay,
+              easing: "ease-out",
+            },
+          );
+        });
+      });
     } catch (err) {}
   }
 
@@ -2627,6 +2682,7 @@ export class Player {
               this.opponentPlayer.isCountryUnionGuessed(countryUnionIndex);
             if (isCountryUnionGuessed) {
               playSfx("alliance", 0.25);
+              this.opponentPlayer.spawnAllianceGlow(countryUnionIndex);
               this.opponentPlayer.playerCountriesNumberField.textContent =
                 +this.opponentPlayer.playerCountriesNumberField.textContent - 1;
               this.countriesToGuessNext = [];
@@ -3002,8 +3058,11 @@ export class Player {
     const timerField = document.getElementById("timer-field");
     timerField.textContent = `${time}`;
     timerField.style.color = "green";
-    document.getElementById("timer-field-container").style.display =
-      "inline-block";
+    const timerFieldContainer = document.getElementById(
+      "timer-field-container",
+    );
+    timerFieldContainer.style.display = "inline-block";
+    this.playMap?.setTurnFrameUrgent(false);
     if (this.hitIntervalIds && this.hitIntervalIds.length != 0)
       this.clearAllIntervals(this);
     if (this.hitTimeoutIds && this.hitTimeoutIds.length != 0)
@@ -3017,6 +3076,23 @@ export class Player {
           timerField.style.color = "red";
           if (modalTimerField) {
             modalTimerField.style.color = "red";
+          }
+          if (!this.playMap?.turnFrameUrgent) {
+            this.playMap?.setTurnFrameUrgent(true);
+          }
+          if (
+            timer > 0 &&
+            typeof timerFieldContainer.animate === "function" &&
+            !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+          ) {
+            timerFieldContainer.animate(
+              [
+                { transform: "scale(1)" },
+                { transform: "scale(1.3)", offset: 0.25 },
+                { transform: "scale(1)" },
+              ],
+              { duration: 450, easing: "ease-out" },
+            );
           }
         } else {
           timerField.style.color = "green";
@@ -3864,6 +3940,7 @@ export class Player {
             this.isCountryUnionGuessed(countryUnionIndex);
           if (isCountryUnionGuessed) {
             playSfx("alliance", 0.25);
+            this.spawnAllianceGlow(countryUnionIndex);
             await this.sleep(500);
             this.removeCountryFlagPatterns();
             this.playerCountriesNumberField.textContent =
@@ -6853,6 +6930,7 @@ export class Player {
               this.isCountryUnionGuessed(countryUnionIndex);
             if (isCountryUnionGuessed) {
               playSfx("alliance", 0.25);
+              this.spawnAllianceGlow(countryUnionIndex);
               await this.sleep(500);
               this.removeCountryFlagPatterns();
               this.playerCountriesNumberField.textContent =
