@@ -1883,6 +1883,109 @@ video {
   background-color: #f1f5f9;
 }
 
+/* ─── Achievements: list in the Stats window + "unlocked" toast ────────────── */
+.ach-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  text-align: left;
+}
+.ach-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+  background: #f0fdf4;
+}
+.ach-icon {
+  flex: none;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.ach-name {
+  font-weight: 700;
+  color: #15803d;
+  line-height: 1.15;
+}
+.ach-desc {
+  font-size: 0.65rem;
+  color: darkslategray;
+  line-height: 1.15;
+}
+.ach-item.ach-locked {
+  border-color: #e2e8f0;
+  background: #f8fafc;
+}
+.ach-item.ach-locked .ach-icon {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+.ach-item.ach-locked .ach-name {
+  color: #64748b;
+}
+#ach-toast-stack {
+  position: fixed;
+  top: 12px;
+  left: 0;
+  right: 0;
+  /* above Bootstrap modals (1055) and their backdrop */
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.ach-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 90vw;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #12213b, #1c2f50);
+  border: 1px solid #f59e0b;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: ach-toast-in 0.4s ease-out;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+.ach-toast-hide {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+.ach-toast-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.ach-toast-title {
+  font-size: 0.7rem;
+  color: #fbbf24;
+  line-height: 1.2;
+}
+.ach-toast-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+@keyframes ach-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* ─── Main page: country flags drifting out of the fog ─────────────────────── */
 .flag-fog-layer {
   position: fixed;

@@ -3,6 +3,13 @@ import * as model from "./model.js";
 import { COUNTRIES } from "./data/countries.js";
 import { showModalWindow, hideModalWindow } from "./helpers.js";
 import { pickFact } from "./funFacts.js";
+import {
+  ACHIEVEMENTS,
+  currentDayStreak,
+  renderAchievements,
+  unlockAchievements,
+  updateStreaks,
+} from "./achievements.js";
 
 const STATS_KEY = "gameStats";
 const MAX_MISSED = 200;
@@ -26,6 +33,12 @@ const emptyStats = () => ({
     friend: { games: 0, wins: 0 },
   },
   missed: {},
+  winStreak: 0,
+  bestWinStreak: 0,
+  dayStreak: 0,
+  bestDayStreak: 0,
+  lastPlayedDay: null,
+  achievements: {},
 });
 
 const loadStats = function () {
@@ -76,7 +89,23 @@ export const recordGame = function ({
       entries.sort((a, b) => b[1] - a[1]).slice(0, MAX_MISSED),
     );
   }
+  updateStreaks(stats, won);
+  const unlocked = unlockAchievements(stats, {
+    won,
+    score: safeScore,
+    trapsHit: trapsHit || 0,
+    hintsUsed: hintsUsed || 0,
+  });
   saveStats(stats);
+  return unlocked;
+};
+
+export const getAchievementProgress = function () {
+  const stats = loadStats();
+  return {
+    earned: ACHIEVEMENTS.filter((item) => stats.achievements[item.id]).length,
+    total: ACHIEVEMENTS.length,
+  };
 };
 
 const percent = (part, total) =>
@@ -143,6 +172,7 @@ const appendFunFact = function (body) {
 
 const renderStats = function () {
   const stats = loadStats();
+  if (stats.games > 0 && unlockAchievements(stats).length) saveStats(stats);
   const body = getElementById("statsBody");
   body.textContent = "";
   getElementById("statsTitle").textContent = `📊 ${translate("Stats")}`;
@@ -177,7 +207,18 @@ const renderStats = function () {
   addRow(table, translate("Best score"), stats.bestScore);
   addRow(table, translate("Traps hit"), stats.trapsHit);
   addRow(table, translate("Hints used"), stats.hintsUsed);
+  addRow(
+    table,
+    `🔥 ${translate("Day streak (current / best)")}`,
+    `${currentDayStreak(stats)} / ${stats.bestDayStreak}`,
+  );
+  addRow(
+    table,
+    `🏆 ${translate("Win streak (current / best)")}`,
+    `${stats.winStreak} / ${stats.bestWinStreak}`,
+  );
   body.appendChild(table);
+  renderAchievements(stats, body);
   renderMissed(stats, body);
   appendFunFact(body);
 };

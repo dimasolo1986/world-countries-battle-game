@@ -34,6 +34,28 @@ export const showGameCountryAllianceGuessedWindow = function () {
 
 export const hideModalWindow = function (modalId) {
   const modalWindow = document.getElementById(modalId);
+  const fullscreenElement =
+    document.fullscreenElement ||
+    document.webkitFullscreenElement ||
+    document.mozFullScreenElement ||
+    document.msFullscreenElement;
+  if (
+    modalWindow &&
+    fullscreenElement &&
+    modalWindow.contains(fullscreenElement)
+  ) {
+    const exit =
+      document.exitFullscreen ||
+      document.webkitExitFullscreen ||
+      document.mozCancelFullScreen ||
+      document.msExitFullscreen;
+    if (exit) {
+      try {
+        const result = exit.call(document);
+        if (result && result.catch) result.catch(() => {});
+      } catch (e) {}
+    }
+  }
   const modal = bootstrap.Modal.getInstance(modalWindow);
   if (modal) {
     modal.hide();

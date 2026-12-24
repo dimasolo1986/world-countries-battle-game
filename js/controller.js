@@ -15,6 +15,7 @@ import {
 } from "./leaderboard.js";
 import { initStats, openStats, openStatsOver } from "./stats.js";
 import { initFlagFog } from "./flagFog.js";
+import { shareResultCard } from "./resultCard.js";
 import { initSfx, isSoundEnabled, setSoundEnabled } from "./sfx.js";
 const renderSoundToggle = function () {
   const on = isSoundEnabled();
@@ -247,6 +248,12 @@ const init = function () {
       resultStatsLink.addEventListener("click", () =>
         openStatsOver("gameResultModal"),
       );
+    }
+    const resultShareCardButton = document.getElementById(
+      "gameResultShareCardButton",
+    );
+    if (resultShareCardButton) {
+      resultShareCardButton.addEventListener("click", shareResultCard);
     }
     const headerStatsButton = document.getElementById("stats-button");
     if (headerStatsButton) {

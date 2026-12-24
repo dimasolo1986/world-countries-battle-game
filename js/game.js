@@ -9,9 +9,11 @@ import {
 } from "./helpers.js";
 import * as model from "./model.js";
 import { setPendingResult } from "./leaderboard.js";
-import { recordGame } from "./stats.js";
+import { getAchievementProgress, recordGame } from "./stats.js";
 import { pickFact } from "./funFacts.js";
 import { playResultEffect } from "./resultEffects.js";
+import { setResultCardData } from "./resultCard.js";
+import { achievementName, showAchievementToasts } from "./achievements.js";
 export class Game {
   finished = false;
   started = false;
@@ -47,6 +49,7 @@ export class Game {
   gameModalResultFunFact = document.getElementById("gameResultFunFact");
   gameModalResultStatsLink = document.getElementById("gameResultStatsLink");
   resultRecorded = false;
+  unlockedAchievements = [];
   constructor(playerOne, playerTwo, playMap, firebase, gameConfiguration) {
     this.guessCountriesMessageField = document.querySelector(
       "#countries-battle-game-message",
@@ -129,7 +132,7 @@ export class Game {
         );
     if (!this.resultRecorded) {
       this.resultRecorded = true;
-      recordGame({
+      const unlocked = recordGame({
         score: this.playerOne.score,
         mode:
           this.gameConfiguration.gameMode === "user" ? "friend" : "computer",
@@ -138,7 +141,31 @@ export class Game {
         trapsHit: this.playerTwo.trapCountryHitted,
         hintsUsed: this.playerOne.usedHintsCount,
       });
+      this.unlockedAchievements = unlocked;
+      showAchievementToasts(unlocked);
     }
+    const guessedCodes = opponentCodes.filter(
+      (code) => !missedCodes.includes(code),
+    );
+    setResultCardData({
+      won: playerOneWon,
+      score: this.playerOne.score,
+      mode: this.gameConfiguration.gameMode === "user" ? "friend" : "computer",
+      guessed: guessedCodes.length,
+      total: opponentCodes.length,
+      trapsHit: this.playerTwo.trapCountryHitted || 0,
+      hintsUsed: this.playerOne.usedHintsCount || 0,
+      flagUrls: guessedCodes
+        .map((code) => this.playerTwo.countries[code]?.countryFlag)
+        .filter(Boolean),
+      newAchievements: this.unlockedAchievements.map((achievement) => ({
+        icon: achievement.icon,
+        name: achievementName(achievement),
+      })),
+      achievements: getAchievementProgress(),
+    });
+    document.getElementById("gameResultShareCardButton").textContent =
+      "📤 " + localization[model.worldCountries.language]["Share"];
     this.gameModalResultFunFact.replaceChildren(
       pickFact(missedCodes.length ? missedCodes : opponentCodes),
     );
