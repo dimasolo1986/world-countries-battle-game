@@ -85,4 +85,23 @@ if (Object.keys(oldDays).length === 0) {
   console.log(`deleted daily boards: ${Object.keys(oldDays).join(", ")}`);
 }
 
+// Daily challenge boards (daily-challenge/<YYYY-MM-DD>): same day key, same retention.
+const challenge = admin.database().ref("daily-challenge");
+const challengeDays = await challenge
+  .orderByKey()
+  .endBefore(oldestDay)
+  .once("value");
+const oldChallengeDays = {};
+challengeDays.forEach((child) => {
+  oldChallengeDays[child.key] = null;
+});
+if (Object.keys(oldChallengeDays).length === 0) {
+  console.log("no old daily challenge boards");
+} else {
+  await challenge.update(oldChallengeDays);
+  console.log(
+    `deleted daily challenge boards: ${Object.keys(oldChallengeDays).join(", ")}`,
+  );
+}
+
 process.exit(0);

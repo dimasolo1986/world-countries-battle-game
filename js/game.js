@@ -14,6 +14,8 @@ import { pickFact } from "./funFacts.js";
 import { playResultEffect } from "./resultEffects.js";
 import { setResultCardData } from "./resultCard.js";
 import { achievementName, showAchievementToasts } from "./achievements.js";
+import { setRandomSeed, shuffle } from "./rng.js";
+import { markDailyFinished, markDailyStarted } from "./dailyChallenge.js";
 export class Game {
   finished = false;
   started = false;
@@ -79,7 +81,8 @@ export class Game {
         bonusCountries.push(code);
       }
     }
-    bonusCountries.sort(() => Math.random() - 0.5);
+    bonusCountries.sort();
+    shuffle(bonusCountries, "setup");
     this.bonusCountries = bonusCountries.slice(0, count);
     this.superBonusCountry = this.bonusCountries[0];
     this.secondSuperBonusCountry = this.bonusCountries[1];
@@ -142,6 +145,12 @@ export class Game {
         hintsUsed: this.playerOne.usedHintsCount,
       });
       this.unlockedAchievements = unlocked;
+      if (this.gameConfiguration.daily)
+        markDailyFinished(
+          this.gameConfiguration.daily,
+          this.playerOne.score,
+          playerOneWon,
+        );
       showAchievementToasts(unlocked);
     }
     const guessedCodes = opponentCodes.filter(
@@ -153,6 +162,7 @@ export class Game {
       mode: this.gameConfiguration.gameMode === "user" ? "friend" : "computer",
       guessed: guessedCodes.length,
       total: opponentCodes.length,
+      daily: this.gameConfiguration.daily,
       trapsHit: this.playerTwo.trapCountryHitted || 0,
       hintsUsed: this.playerOne.usedHintsCount || 0,
       flagUrls: guessedCodes
@@ -175,6 +185,7 @@ export class Game {
     setPendingResult({
       score: this.playerOne.score,
       mode: this.gameConfiguration.gameMode === "user" ? "friend" : "computer",
+      challengeDay: this.gameConfiguration.daily,
     });
     this.recordResult(playerOneWon);
     playSfx(playerOneWon ? "win" : "lose", 0.4);
@@ -563,6 +574,7 @@ export class Game {
     this.playerOne.cleanPlayerResources(deleteGameRoom);
     this.playerTwo.cleanPlayerResources(deleteGameRoom);
     if (this.playMap) this.playMap.destroyMap();
+    setRandomSeed(null);
     this.playerOne = null;
     this.playerTwo = null;
     this.playMap = null;
@@ -625,6 +637,10 @@ export class Game {
     this.playerOne.addAllCountryBoundariesAndMarkersInitial();
     this.playerTwo.addUserClickCountriesPlayHandler();
     this.started = true;
+    if (this.gameConfiguration.daily) {
+      markDailyStarted(this.gameConfiguration.daily);
+      if (window.gtag) gtag("event", "game_daily_challenge_start");
+    }
     if (window.gtag) {
       if (this.gameConfiguration.gameMode === "user") {
         gtag("event", "game_friend_start");

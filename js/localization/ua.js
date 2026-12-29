@@ -530,7 +530,7 @@ export const localization = {
     "Post your game results to the leaderboard and become the Countries Guesser leader!":
       "Опублікуйте результат гри в таблиці лідерів і станьте найкращим гравцем Countries Guesser!",
     "Post Results": "Опублікувати Результат",
-    "Play With An AI": "Грати з Штучним Інтелектом",
+    "Play With An AI": "Гра з Штучним Інтелектом",
     "Download AI skills": "Завантажити ШІ-навички",
     "ai skills description":
       "Завантажте папку з ШІ-навичками та додайте її до ШІ-інструмента, що підтримує навички та Playwright MCP (наприклад, Claude Code або Cursor). Створіть ігрову кімнату в режимі гри з другом, надішліть посилання на кімнату ШІ та грайте проти нього.",
@@ -539,7 +539,7 @@ export const localization = {
     Today: "Сьогодні",
     "Traps hit": "Потрапляння в пастки",
     "Hints used": "Використано підказок",
-    "Achievements": "Досягнення",
+    Achievements: "Досягнення",
     "Achievement unlocked": "Досягнення відкрито",
     "Day streak (current / best)": "Серія днів (поточна / найкраща)",
     "Win streak (current / best)": "Серія перемог (поточна / найкраща)",
@@ -587,6 +587,15 @@ export const localization = {
     Player: "Гравець",
     Mode: "Режим",
     "Your best score is": "Ваш найкращий результат",
+    "Daily challenge": "Щоденний виклик",
+    Challenge: "Виклик",
+    "Daily challenge: the same countries for every player, standard settings, one attempt per day and a separate leaderboard.":
+      "Щоденний виклик: однакові країни для всіх гравців, стандартні налаштування, одна спроба на день і окрема таблиця лідерів.",
+    "You have already played today's Daily challenge.":
+      "Ви вже зіграли сьогоднішній щоденний виклик.",
+    "Next challenge in": "Наступний виклик через",
+    "daily challenge rules description":
+      "Щоденний виклик — це одна особлива гра на день проти комп'ютера. Усі гравці отримують однакові країни: альянси й пастки комп'ютера, ваші власні альянси й пастки та бонусні країни однакові для всіх, а налаштування фіксовані (незалежні країни, 60 секунд на спробу, усі підказки, 10 бонусних країн, нормальна складність), тож результати можна чесно порівнювати. Щоб зіграти, почніть гру проти комп'ютера й натисніть ‘{button}’ у вікні вибору країн. У вас одна спроба на день: вона використовується, коли ви натискаєте «Грати», а новий виклик з'являється щодня опівночі за UTC. Опублікуйте результат, щоб побачити своє місце на окремій дошці ‘{tab}’ у таблиці лідерів.",
     "Posted to the leaderboard!": "Опубліковано в таблиці лідерів!",
     "Leaderboard is unavailable. Try again later.":
       "Таблиця лідерів недоступна. Спробуйте пізніше.",
@@ -662,8 +671,8 @@ export const localization = {
     "To play with your friend, you need to select the game mode with a friend on the main page, create a game room and a link to the game for your friend and send it to him. Follow the connection status of your friend at the top of the screen after starting the game. There is also the possibility of communicating with your friend via chat at the bottom of the screen: you can greet him, wish him a good game or give yourself hints about your countries and alliances of countries (chat may be hidden by the bottom browser bar, so open it full screen or hide this bar).":
       "Для гри з Вашим другом Вам необхідно вибрати режим гри з другом на головній сторінці, створити ігрову кімнату та посилання на гру для Вашого друга та відправити йому. Слідкуйте за статусом підключення Вашого друга у верхній частині екрану після старту гри. Також є можливість спілкування з Вашим другом через чат у нижній частині екрану: Ви можете привітатись з ним, побажати гарної гри або самостійно давати підказки про Ваші країни та альянси країн (чат може бути прихований нижньою панеллю браузера, тому відкривайте на весь екран або сховайте цю панель).",
     "Play With A Friend Mode": "Режим Гри З Другом",
-    "The leaderboard shows the best players of the game on three boards: ‘{day}’ starts over every day at midnight UTC, ‘{week}’ starts over every Monday so everyone gets a fresh chance to reach the top, and ‘{all}’ keeps the best score of every player. To post your result, finish a game and click ‘{button}’ in the Game Result window: enter a nickname, choose your country, and your flag will appear next to your score. Your best score is kept, so a weaker game never lowers it, and you can open the leaderboard at any time with the trophy button. Post your result, challenge players from all over the world and become the Countries Guesser leader!":
-      "Таблиця лідерів показує найкращих гравців гри на трьох дошках: «{day}» починається заново щодня опівночі за UTC, «{week}» починається заново щопонеділка, щоб кожен мав свіжий шанс потрапити на вершину, а «{all}» зберігає найкращий результат кожного гравця. Щоб опублікувати результат, завершіть гру та натисніть кнопку «{button}» у вікні результату гри: введіть нікнейм, оберіть свою країну — і її прапор з’явиться поруч із вашим результатом. Зберігається ваш найкращий результат, тож слабша гра його ніколи не знижує, а таблицю лідерів можна відкрити будь-коли кнопкою з кубком. Опублікуйте результат, киньте виклик гравцям з усього світу та станьте лідером Countries Guesser!",
+    "The leaderboard shows the best players of the game on four boards: ‘{day}’ starts over every day at midnight UTC, ‘{week}’ starts over every Monday so everyone gets a fresh chance to reach the top, ‘{all}’ keeps the best score of every player, and ‘{challenge}’ holds the results of the Daily challenge, one result per player per day. To post your result, finish a game and click ‘{button}’ in the Game Result window: enter a nickname, choose your country, and your flag will appear next to your score. Your best score is kept, so a weaker game never lowers it, and you can open the leaderboard at any time with the trophy button. Post your result, challenge players from all over the world and become the Countries Guesser leader!":
+      "Таблиця лідерів показує найкращих гравців гри на чотирьох дошках: «{day}» починається заново щодня опівночі за UTC, «{week}» починається заново щопонеділка, щоб кожен мав свіжий шанс потрапити на вершину, «{all}» зберігає найкращий результат кожного гравця, а «{challenge}» містить результати щоденного виклику — один результат на гравця на день. Щоб опублікувати результат, завершіть гру та натисніть кнопку «{button}» у вікні результату гри: введіть нікнейм, оберіть свою країну — і її прапор з’явиться поруч із вашим результатом. Зберігається ваш найкращий результат, тож слабша гра його ніколи не знижує, а таблицю лідерів можна відкрити будь-коли кнопкою з кубком. Опублікуйте результат, киньте виклик гравцям з усього світу та станьте лідером Countries Guesser!",
     "You have fallen into a bonus-country": "Ви потрапили у країну-бонус",
     "You have fallen into a super bonus-country":
       "Ви потрапили у супер країну-бонус",
@@ -807,7 +816,16 @@ export const localization = {
     "hotcold.warm": "Тепло",
     "hotcold.cool": "Прохолодно",
     "hotcold.cold": "Холодно",
-    "hotcold.directions": ["Пн", "ПнСх", "Сх", "ПдСх", "Пд", "ПдЗх", "Зх", "ПнЗх"],
+    "hotcold.directions": [
+      "Пн",
+      "ПнСх",
+      "Сх",
+      "ПдСх",
+      "Пд",
+      "ПдЗх",
+      "Зх",
+      "ПнЗх",
+    ],
     "Failed attempt to guess country!": "Невдала спроба вгадати країну!",
     "Press 'Play' to start game!": "Натисніть 'Грати', щоб розпочати гру!",
     "Opponent selected countries. Press 'Play' to start game!":
@@ -1558,8 +1576,8 @@ export const localization = {
     "If a player guesses an alliance of countries that contains four countries, he gets 15 points, three countries - 25 points, two countries - 35 points, one country - 50 points. When falling into an opponent's trap country, the player loses 10 points the first time, 20 points the second time, 30 points the third time and 50 points the fourth time. At the end of the game, the player gets an additional 10 points for each alliance of countries that was not guessed by the opponent.":
       "If a player guesses an alliance of countries that contains four countries, he gets 15 points, three countries - 25 points, two countries - 35 points, one country - 50 points. When falling into an opponent's trap country, the player loses 10 points the first time, 20 points the second time, 30 points the third time and 50 points the fourth time. At the end of the game, the player gets an additional 10 points for each alliance of countries that was not guessed by the opponent.",
     "Play With A Friend Mode": "Play With A Friend Mode",
-    "The leaderboard shows the best players of the game on three boards: ‘{day}’ starts over every day at midnight UTC, ‘{week}’ starts over every Monday so everyone gets a fresh chance to reach the top, and ‘{all}’ keeps the best score of every player. To post your result, finish a game and click ‘{button}’ in the Game Result window: enter a nickname, choose your country, and your flag will appear next to your score. Your best score is kept, so a weaker game never lowers it, and you can open the leaderboard at any time with the trophy button. Post your result, challenge players from all over the world and become the Countries Guesser leader!":
-      "The leaderboard shows the best players of the game on three boards: ‘{day}’ starts over every day at midnight UTC, ‘{week}’ starts over every Monday so everyone gets a fresh chance to reach the top, and ‘{all}’ keeps the best score of every player. To post your result, finish a game and click ‘{button}’ in the Game Result window: enter a nickname, choose your country, and your flag will appear next to your score. Your best score is kept, so a weaker game never lowers it, and you can open the leaderboard at any time with the trophy button. Post your result, challenge players from all over the world and become the Countries Guesser leader!",
+    "The leaderboard shows the best players of the game on four boards: ‘{day}’ starts over every day at midnight UTC, ‘{week}’ starts over every Monday so everyone gets a fresh chance to reach the top, ‘{all}’ keeps the best score of every player, and ‘{challenge}’ holds the results of the Daily challenge, one result per player per day. To post your result, finish a game and click ‘{button}’ in the Game Result window: enter a nickname, choose your country, and your flag will appear next to your score. Your best score is kept, so a weaker game never lowers it, and you can open the leaderboard at any time with the trophy button. Post your result, challenge players from all over the world and become the Countries Guesser leader!":
+      "The leaderboard shows the best players of the game on four boards: ‘{day}’ starts over every day at midnight UTC, ‘{week}’ starts over every Monday so everyone gets a fresh chance to reach the top, ‘{all}’ keeps the best score of every player, and ‘{challenge}’ holds the results of the Daily challenge, one result per player per day. To post your result, finish a game and click ‘{button}’ in the Game Result window: enter a nickname, choose your country, and your flag will appear next to your score. Your best score is kept, so a weaker game never lowers it, and you can open the leaderboard at any time with the trophy button. Post your result, challenge players from all over the world and become the Countries Guesser leader!",
     Score: "Score",
     "Checking Connection...": "Checking Connection...",
     "If your browser blocks or disables WebRTC (real-time communication for the web), you will not be able to play with your friend. Try a different browser.":
@@ -1782,7 +1800,7 @@ export const localization = {
     Today: "Today",
     "Traps hit": "Traps hit",
     "Hints used": "Hints used",
-    "Achievements": "Achievements",
+    Achievements: "Achievements",
     "Achievement unlocked": "Achievement unlocked",
     "Day streak (current / best)": "Day streak (current / best)",
     "Win streak (current / best)": "Win streak (current / best)",
@@ -1829,6 +1847,15 @@ export const localization = {
     Player: "Player",
     Mode: "Mode",
     "Your best score is": "Your best score is",
+    "Daily challenge": "Daily challenge",
+    Challenge: "Challenge",
+    "Daily challenge: the same countries for every player, standard settings, one attempt per day and a separate leaderboard.":
+      "Daily challenge: the same countries for every player, standard settings, one attempt per day and a separate leaderboard.",
+    "You have already played today's Daily challenge.":
+      "You have already played today's Daily challenge.",
+    "Next challenge in": "Next challenge in",
+    "daily challenge rules description":
+      "The Daily challenge is one special game per day against the computer. Every player gets the same countries: the computer's alliances and traps, your own alliances and traps and the bonus countries are the same for everyone, and the settings are fixed (independent countries, 60 seconds per guess, all hints, 10 bonus countries, normal difficulty), so the results can be compared fairly. To play, start a game against the computer and click ‘{button}’ in the Countries Selection window. You have one attempt per day: it is used when you press Play, and a new challenge appears every day at midnight UTC. Post your result to see your place on the separate ‘{tab}’ board of the leaderboard.",
     "Posted to the leaderboard!": "Posted to the leaderboard!",
     "Leaderboard is unavailable. Try again later.":
       "Leaderboard is unavailable. Try again later.",
@@ -2420,7 +2447,7 @@ export const localization = {
     Today: "Heute",
     "Traps hit": "Getroffene Fallen",
     "Hints used": "Verwendete Hinweise",
-    "Achievements": "Erfolge",
+    Achievements: "Erfolge",
     "Achievement unlocked": "Erfolg freigeschaltet",
     "Day streak (current / best)": "Tagesserie (aktuell / beste)",
     "Win streak (current / best)": "Siegesserie (aktuell / beste)",
@@ -2468,6 +2495,15 @@ export const localization = {
     Player: "Spieler",
     Mode: "Modus",
     "Your best score is": "Dein bestes Ergebnis ist",
+    "Daily challenge": "Tägliche Herausforderung",
+    Challenge: "Herausforderung",
+    "Daily challenge: the same countries for every player, standard settings, one attempt per day and a separate leaderboard.":
+      "Tägliche Herausforderung: dieselben Länder für alle Spieler, Standardeinstellungen, ein Versuch pro Tag und eine eigene Bestenliste.",
+    "You have already played today's Daily challenge.":
+      "Du hast die heutige tägliche Herausforderung bereits gespielt.",
+    "Next challenge in": "Nächste Herausforderung in",
+    "daily challenge rules description":
+      "Die tägliche Herausforderung ist ein besonderes Spiel pro Tag gegen den Computer. Alle Spieler bekommen dieselben Länder: Die Allianzen und Fallen des Computers, deine eigenen Allianzen und Fallen und die Bonusländer sind für alle gleich, und die Einstellungen sind fest (unabhängige Länder, 60 Sekunden pro Versuch, alle Hinweise, 10 Bonusländer, normale Schwierigkeit), sodass die Ergebnisse fair vergleichbar sind. Um zu spielen, starte ein Spiel gegen den Computer und klicke im Fenster der Länderauswahl auf ‘{button}’. Du hast einen Versuch pro Tag: Er wird verbraucht, wenn du auf Spielen drückst, und jeden Tag um Mitternacht UTC erscheint eine neue Herausforderung. Veröffentliche dein Ergebnis, um deinen Platz auf der eigenen Tafel ‘{tab}’ der Bestenliste zu sehen.",
     "Posted to the leaderboard!": "In der Bestenliste veröffentlicht!",
     "Leaderboard is unavailable. Try again later.":
       "Die Bestenliste ist nicht verfügbar. Versuche es später erneut.",
@@ -2532,8 +2568,8 @@ export const localization = {
     "Undo Last Country Alliance Selection":
       "Letzte Länderallianzauswahl rückgängig machen",
     "Play With A Friend Mode": "Mit einem Freund spielen-Modus",
-    "The leaderboard shows the best players of the game on three boards: ‘{day}’ starts over every day at midnight UTC, ‘{week}’ starts over every Monday so everyone gets a fresh chance to reach the top, and ‘{all}’ keeps the best score of every player. To post your result, finish a game and click ‘{button}’ in the Game Result window: enter a nickname, choose your country, and your flag will appear next to your score. Your best score is kept, so a weaker game never lowers it, and you can open the leaderboard at any time with the trophy button. Post your result, challenge players from all over the world and become the Countries Guesser leader!":
-      "Die Bestenliste zeigt die besten Spieler des Spiels auf drei Listen: „{day}“ beginnt jeden Tag um Mitternacht UTC von vorn, „{week}“ beginnt jeden Montag von vorn, sodass jeder eine frische Chance auf die Spitze hat, und „{all}“ speichert das beste Ergebnis jedes Spielers. Um dein Ergebnis zu veröffentlichen, beende ein Spiel und klicke im Ergebnisfenster auf „{button}“: Gib einen Spitznamen ein, wähle dein Land – und deine Flagge erscheint neben deinem Ergebnis. Dein bestes Ergebnis bleibt erhalten, ein schwächeres Spiel senkt es also nie, und die Bestenliste lässt sich jederzeit über die Pokal-Schaltfläche öffnen. Veröffentliche dein Ergebnis, fordere Spieler aus der ganzen Welt heraus und werde der Countries-Guesser-Champion!",
+    "The leaderboard shows the best players of the game on four boards: ‘{day}’ starts over every day at midnight UTC, ‘{week}’ starts over every Monday so everyone gets a fresh chance to reach the top, ‘{all}’ keeps the best score of every player, and ‘{challenge}’ holds the results of the Daily challenge, one result per player per day. To post your result, finish a game and click ‘{button}’ in the Game Result window: enter a nickname, choose your country, and your flag will appear next to your score. Your best score is kept, so a weaker game never lowers it, and you can open the leaderboard at any time with the trophy button. Post your result, challenge players from all over the world and become the Countries Guesser leader!":
+      "Die Bestenliste zeigt die besten Spieler des Spiels auf vier Listen: „{day}“ beginnt jeden Tag um Mitternacht UTC von vorn, „{week}“ beginnt jeden Montag von vorn, sodass jeder eine frische Chance auf die Spitze hat, „{all}“ speichert das beste Ergebnis jedes Spielers, und „{challenge}“ enthält die Ergebnisse der täglichen Herausforderung, ein Ergebnis pro Spieler und Tag. Um dein Ergebnis zu veröffentlichen, beende ein Spiel und klicke im Ergebnisfenster auf „{button}“: Gib einen Spitznamen ein, wähle dein Land – und deine Flagge erscheint neben deinem Ergebnis. Dein bestes Ergebnis bleibt erhalten, ein schwächeres Spiel senkt es also nie, und die Bestenliste lässt sich jederzeit über die Pokal-Schaltfläche öffnen. Veröffentliche dein Ergebnis, fordere Spieler aus der ganzen Welt heraus und werde der Countries-Guesser-Champion!",
     "To play with your friend, you need to select the game mode with a friend on the main page, create a game room and a link to the game for your friend and send it to him. Follow the connection status of your friend at the top of the screen after starting the game. There is also the possibility of communicating with your friend via chat at the bottom of the screen: you can greet him, wish him a good game or give yourself hints about your countries and alliances of countries (chat may be hidden by the bottom browser bar, so open it full screen or hide this bar).":
       "Um mit einem Freund zu spielen, wähle auf der Startseite den Spielmodus 'Freund', erstelle einen Spielraum und sende ihm den Link zum Spiel. Nach dem Spielstart kannst du den Verbindungsstatus deines Freundes oben auf dem Bildschirm verfolgen. Außerdem kannst du unten auf dem Bildschirm mit ihm chatten: Begrüße ihn, wünsche ihm viel Spaß oder gib ihm Tipps zu deinen Ländern und Länderbündnissen (Der Chat wird möglicherweise von der unteren Browserleiste verdeckt. Öffnen Sie ihn daher im Vollbildmodus oder blenden Sie diese Leiste aus).",
     "If a player guesses an alliance of countries that contains four countries, he gets 15 points, three countries - 25 points, two countries - 35 points, one country - 50 points. When falling into an opponent's trap country, the player loses 10 points the first time, 20 points the second time, 30 points the third time and 50 points the fourth time. At the end of the game, the player gets an additional 10 points for each alliance of countries that was not guessed by the opponent.":
@@ -3432,7 +3468,7 @@ export const localization = {
     Today: "Aujourd'hui",
     "Traps hit": "Pièges déclenchés",
     "Hints used": "Indices utilisés",
-    "Achievements": "Succès",
+    Achievements: "Succès",
     "Achievement unlocked": "Succès débloqué",
     "Day streak (current / best)": "Série de jours (actuelle / meilleure)",
     "Win streak (current / best)": "Série de victoires (actuelle / meilleure)",
@@ -3480,6 +3516,15 @@ export const localization = {
     Player: "Joueur",
     Mode: "Mode",
     "Your best score is": "Votre meilleur score est",
+    "Daily challenge": "Défi du jour",
+    Challenge: "Défi",
+    "Daily challenge: the same countries for every player, standard settings, one attempt per day and a separate leaderboard.":
+      "Défi du jour : les mêmes pays pour tous les joueurs, des réglages standard, une tentative par jour et un classement séparé.",
+    "You have already played today's Daily challenge.":
+      "Vous avez déjà joué le défi du jour.",
+    "Next challenge in": "Prochain défi dans",
+    "daily challenge rules description":
+      "Le défi du jour est une partie spéciale par jour contre l'ordinateur. Tous les joueurs reçoivent les mêmes pays : les alliances et les pièges de l'ordinateur, vos propres alliances et pièges et les pays bonus sont identiques pour tous, et les réglages sont fixes (pays indépendants, 60 secondes par tentative, tous les indices, 10 pays bonus, difficulté normale), de sorte que les résultats peuvent être comparés équitablement. Pour jouer, lancez une partie contre l'ordinateur et cliquez sur ‘{button}’ dans la fenêtre de sélection des pays. Vous avez une tentative par jour : elle est utilisée lorsque vous appuyez sur Jouer, et un nouveau défi apparaît chaque jour à minuit UTC. Publiez votre résultat pour voir votre place sur le tableau séparé ‘{tab}’ du classement.",
     "Posted to the leaderboard!": "Publié dans le classement !",
     "Leaderboard is unavailable. Try again later.":
       "Le classement est indisponible. Réessayez plus tard.",
@@ -3608,8 +3653,8 @@ export const localization = {
     "To play with your friend, you need: 1. Choose the desired game configuration, whether you want to guess countries and alliances of countries from all over the world or only independent ones, receive all or only text clues (country name, country capital, region, subregion) or visual clues (country coat of arms, country flag, country's outline on map, photo from country) or choose the hints yourself during the game, time (in seconds) to try to guess the opponent's country, number of bonus countries. You can do this on this page or on the main page (after creating a game room, you will not be able to change this setting). 2. Create a game room and a link to the game for your friend by clicking the 'Create Game Room' button. 3. Copy the game link by clicking the 'Copy Link' button and send it to your friend or share the game link by clicking the 'Share Link With Friend' button. 4. After completing a game or several games, you can delete the game room by clicking the 'Delete Game Room' button (after deleting the game room, your friend will no longer be able to use the game link to play with you).":
       "Pour jouer avec votre ami, suivez ces étapes : 1. Choisissez la configuration de jeu souhaitée : deviner les pays et les alliances de pays du monde entier ou uniquement les pays indépendants, recevoir tous les indices ou seulement des indices textuels (nom du pays, capitale du pays, région, sous-région) ou des indices visuels (armoiries du pays, drapeau du pays, contour du pays sur une carte, photo du pays) ou choisir les indices vous-même pendant le jeu, temps (en secondes) pour essayer de deviner le pays de l'adversaire, nombre de pays bonus. Vous pouvez le faire sur cette page ou sur la page principale (une fois la salle de jeu créée, vous ne pourrez plus modifier ce paramètre). 2. Créez une salle de jeu et un lien pour votre ami en cliquant sur le bouton 'Créer une salle de jeux'. 3. Copiez le lien en cliquant sur le bouton 'Copier le Lien' et envoyez-le à votre ami, ou partagez-le en cliquant sur le bouton 'Partager le lien avec un ami'. 4. Après une ou plusieurs parties, vous pouvez supprimer la salle de jeu en cliquant sur le bouton 'Supprimer la salle de jeux' (votre ami ne pourra alors plus utiliser le lien pour jouer avec vous).",
     "Play With A Friend Mode": "Mode Jouer avec un ami",
-    "The leaderboard shows the best players of the game on three boards: ‘{day}’ starts over every day at midnight UTC, ‘{week}’ starts over every Monday so everyone gets a fresh chance to reach the top, and ‘{all}’ keeps the best score of every player. To post your result, finish a game and click ‘{button}’ in the Game Result window: enter a nickname, choose your country, and your flag will appear next to your score. Your best score is kept, so a weaker game never lowers it, and you can open the leaderboard at any time with the trophy button. Post your result, challenge players from all over the world and become the Countries Guesser leader!":
-      "Le classement présente les meilleurs joueurs du jeu sur trois tableaux : « {day} » repart de zéro chaque jour à minuit UTC, « {week} » repart de zéro chaque lundi pour que chacun ait une nouvelle chance d’atteindre le sommet, et « {all} » conserve le meilleur score de chaque joueur. Pour publier ton résultat, termine une partie et clique sur « {button} » dans la fenêtre de résultat : saisis un pseudo, choisis ton pays et ton drapeau s’affichera à côté de ton score. Ton meilleur score est conservé, une partie plus faible ne le diminue donc jamais, et tu peux ouvrir le classement à tout moment avec le bouton en forme de trophée. Publie ton résultat, défie des joueurs du monde entier et deviens le leader de Countries Guesser !",
+    "The leaderboard shows the best players of the game on four boards: ‘{day}’ starts over every day at midnight UTC, ‘{week}’ starts over every Monday so everyone gets a fresh chance to reach the top, ‘{all}’ keeps the best score of every player, and ‘{challenge}’ holds the results of the Daily challenge, one result per player per day. To post your result, finish a game and click ‘{button}’ in the Game Result window: enter a nickname, choose your country, and your flag will appear next to your score. Your best score is kept, so a weaker game never lowers it, and you can open the leaderboard at any time with the trophy button. Post your result, challenge players from all over the world and become the Countries Guesser leader!":
+      "Le classement présente les meilleurs joueurs du jeu sur quatre tableaux : « {day} » repart de zéro chaque jour à minuit UTC, « {week} » repart de zéro chaque lundi pour que chacun ait une nouvelle chance d’atteindre le sommet, « {all} » conserve le meilleur score de chaque joueur, et « {challenge} » contient les résultats du défi du jour, un résultat par joueur et par jour. Pour publier ton résultat, termine une partie et clique sur « {button} » dans la fenêtre de résultat : saisis un pseudo, choisis ton pays et ton drapeau s’affichera à côté de ton score. Ton meilleur score est conservé, une partie plus faible ne le diminue donc jamais, et tu peux ouvrir le classement à tout moment avec le bouton en forme de trophée. Publie ton résultat, défie des joueurs du monde entier et deviens le leader de Countries Guesser !",
     "To play with your friend, you need to select the game mode with a friend on the main page, create a game room and a link to the game for your friend and send it to him. Follow the connection status of your friend at the top of the screen after starting the game. There is also the possibility of communicating with your friend via chat at the bottom of the screen: you can greet him, wish him a good game or give yourself hints about your countries and alliances of countries (chat may be hidden by the bottom browser bar, so open it full screen or hide this bar).":
       "Pour jouer avec un ami, sélectionnez le mode de jeu 'Avec un ami' sur la page principale, créez une salle de jeu et envoyez-lui un lien. Une fois la partie lancée, vous pourrez suivre la connexion de votre ami en haut de l'écran. Vous pouvez également discuter avec lui via le chat en bas de l'écran : saluez-le, souhaitez-lui bonne partie ou échangez des conseils sur vos pays et alliances (La conversation peut être masquée par la barre de navigation inférieure. Ouvrez-la en plein écran ou masquez cette barre).",
     Score: "Score",
@@ -4408,7 +4453,7 @@ export const localization = {
     Today: "Hoy",
     "Traps hit": "Trampas activadas",
     "Hints used": "Pistas usadas",
-    "Achievements": "Logros",
+    Achievements: "Logros",
     "Achievement unlocked": "Logro desbloqueado",
     "Day streak (current / best)": "Racha de días (actual / mejor)",
     "Win streak (current / best)": "Racha de victorias (actual / mejor)",
@@ -4456,6 +4501,15 @@ export const localization = {
     Player: "Jugador",
     Mode: "Modo",
     "Your best score is": "Tu mejor puntuación es",
+    "Daily challenge": "Desafío diario",
+    Challenge: "Desafío",
+    "Daily challenge: the same countries for every player, standard settings, one attempt per day and a separate leaderboard.":
+      "Desafío diario: los mismos países para todos los jugadores, ajustes estándar, un intento al día y una clasificación aparte.",
+    "You have already played today's Daily challenge.":
+      "Ya has jugado el desafío diario de hoy.",
+    "Next challenge in": "Próximo desafío en",
+    "daily challenge rules description":
+      "El desafío diario es una partida especial al día contra el ordenador. Todos los jugadores reciben los mismos países: las alianzas y trampas del ordenador, tus propias alianzas y trampas y los países de bonificación son iguales para todos, y los ajustes son fijos (países independientes, 60 segundos por intento, todas las pistas, 10 países de bonificación, dificultad normal), de modo que los resultados se pueden comparar de forma justa. Para jugar, inicia una partida contra el ordenador y haz clic en ‘{button}’ en la ventana de selección de países. Tienes un intento al día: se gasta cuando pulsas Jugar, y cada día a medianoche UTC aparece un nuevo desafío. Publica tu resultado para ver tu puesto en la tabla aparte ‘{tab}’ de la clasificación.",
     "Posted to the leaderboard!": "¡Publicado en la clasificación!",
     "Leaderboard is unavailable. Try again later.":
       "La clasificación no está disponible. Inténtalo más tarde.",
@@ -4521,8 +4575,8 @@ export const localization = {
     "To clear the last selected country alliance, click":
       "Para borrar la última alianza de países seleccionada, haga clic aquí",
     "Play With A Friend Mode": "Modo Jugar con un Amigo",
-    "The leaderboard shows the best players of the game on three boards: ‘{day}’ starts over every day at midnight UTC, ‘{week}’ starts over every Monday so everyone gets a fresh chance to reach the top, and ‘{all}’ keeps the best score of every player. To post your result, finish a game and click ‘{button}’ in the Game Result window: enter a nickname, choose your country, and your flag will appear next to your score. Your best score is kept, so a weaker game never lowers it, and you can open the leaderboard at any time with the trophy button. Post your result, challenge players from all over the world and become the Countries Guesser leader!":
-      "La clasificación muestra a los mejores jugadores del juego en tres tablas: «{day}» empieza de nuevo cada día a medianoche UTC, «{week}» empieza de nuevo cada lunes para que todos tengan una nueva oportunidad de llegar a la cima, y «{all}» conserva la mejor puntuación de cada jugador. Para publicar tu resultado, termina una partida y pulsa «{button}» en la ventana de resultados: escribe un apodo, elige tu país y su bandera aparecerá junto a tu puntuación. Se conserva tu mejor puntuación, así que una partida peor nunca la reduce, y puedes abrir la clasificación en cualquier momento con el botón del trofeo. ¡Publica tu resultado, desafía a jugadores de todo el mundo y conviértete en el líder de Countries Guesser!",
+    "The leaderboard shows the best players of the game on four boards: ‘{day}’ starts over every day at midnight UTC, ‘{week}’ starts over every Monday so everyone gets a fresh chance to reach the top, ‘{all}’ keeps the best score of every player, and ‘{challenge}’ holds the results of the Daily challenge, one result per player per day. To post your result, finish a game and click ‘{button}’ in the Game Result window: enter a nickname, choose your country, and your flag will appear next to your score. Your best score is kept, so a weaker game never lowers it, and you can open the leaderboard at any time with the trophy button. Post your result, challenge players from all over the world and become the Countries Guesser leader!":
+      "La clasificación muestra a los mejores jugadores del juego en cuatro tablas: «{day}» empieza de nuevo cada día a medianoche UTC, «{week}» empieza de nuevo cada lunes para que todos tengan una nueva oportunidad de llegar a la cima, «{all}» conserva la mejor puntuación de cada jugador, y «{challenge}» recoge los resultados del desafío diario, un resultado por jugador y día. Para publicar tu resultado, termina una partida y pulsa «{button}» en la ventana de resultados: escribe un apodo, elige tu país y su bandera aparecerá junto a tu puntuación. Se conserva tu mejor puntuación, así que una partida peor nunca la reduce, y puedes abrir la clasificación en cualquier momento con el botón del trofeo. ¡Publica tu resultado, desafía a jugadores de todo el mundo y conviértete en el líder de Countries Guesser!",
     "Selected Alliance Country": "País de alianza seleccionado",
     "Selected Trap Country": "País de trampa seleccionado",
     "If you like this project, you can share it with your friends or support it financially (money is spent on the development of educational projects and support for Ukraine's right to exist on the world map). Thank you!":
@@ -5335,8 +5389,8 @@ export const localization = {
     "If a player guesses an alliance of countries that contains four countries, he gets 15 points, three countries - 25 points, two countries - 35 points, one country - 50 points. When falling into an opponent's trap country, the player loses 10 points the first time, 20 points the second time, 30 points the third time and 50 points the fourth time. At the end of the game, the player gets an additional 10 points for each alliance of countries that was not guessed by the opponent.":
       "Se um jogador adivinhar uma aliança de países com quatro países, ele ganha 15 pontos; com três países, 25 pontos; com dois países, 35 pontos; com um país, 50 pontos. Ao cair em um país-armadilha do adversário, o jogador perde 10 pontos na primeira vez, 20 pontos na segunda, 30 pontos na terceira e 50 pontos na quarta. No fim do jogo, o jogador ganha 10 pontos adicionais por cada aliança de países que não foi adivinhada pelo adversário.",
     "Play With A Friend Mode": "Modo Jogar com um Amigo",
-    "The leaderboard shows the best players of the game on three boards: ‘{day}’ starts over every day at midnight UTC, ‘{week}’ starts over every Monday so everyone gets a fresh chance to reach the top, and ‘{all}’ keeps the best score of every player. To post your result, finish a game and click ‘{button}’ in the Game Result window: enter a nickname, choose your country, and your flag will appear next to your score. Your best score is kept, so a weaker game never lowers it, and you can open the leaderboard at any time with the trophy button. Post your result, challenge players from all over the world and become the Countries Guesser leader!":
-      "O ranking mostra os melhores jogadores do jogo em três quadros: ‘{day}’ recomeça todos os dias à meia-noite UTC, ‘{week}’ recomeça toda segunda-feira para que todos tenham uma nova chance de chegar ao topo, e ‘{all}’ mantém a melhor pontuação de cada jogador. Para publicar o seu resultado, termine um jogo e clique em ‘{button}’ na janela de Resultado do Jogo: digite um apelido, escolha o seu país e a sua bandeira aparecerá ao lado da sua pontuação. A sua melhor pontuação é mantida, então um jogo mais fraco nunca a diminui, e você pode abrir o ranking a qualquer momento pelo botão do troféu. Publique o seu resultado, desafie jogadores do mundo todo e torne-se o líder do Countries Guesser!",
+    "The leaderboard shows the best players of the game on four boards: ‘{day}’ starts over every day at midnight UTC, ‘{week}’ starts over every Monday so everyone gets a fresh chance to reach the top, ‘{all}’ keeps the best score of every player, and ‘{challenge}’ holds the results of the Daily challenge, one result per player per day. To post your result, finish a game and click ‘{button}’ in the Game Result window: enter a nickname, choose your country, and your flag will appear next to your score. Your best score is kept, so a weaker game never lowers it, and you can open the leaderboard at any time with the trophy button. Post your result, challenge players from all over the world and become the Countries Guesser leader!":
+      "O ranking mostra os melhores jogadores do jogo em quatro quadros: ‘{day}’ recomeça todos os dias à meia-noite UTC, ‘{week}’ recomeça toda segunda-feira para que todos tenham uma nova chance de chegar ao topo, ‘{all}’ mantém a melhor pontuação de cada jogador, e ‘{challenge}’ reúne os resultados do desafio diário, um resultado por jogador por dia. Para publicar o seu resultado, termine um jogo e clique em ‘{button}’ na janela de Resultado do Jogo: digite um apelido, escolha o seu país e a sua bandeira aparecerá ao lado da sua pontuação. A sua melhor pontuação é mantida, então um jogo mais fraco nunca a diminui, e você pode abrir o ranking a qualquer momento pelo botão do troféu. Publique o seu resultado, desafie jogadores do mundo todo e torne-se o líder do Countries Guesser!",
     Score: "Pontuação",
     "Checking Connection...": "Verificando a conexão...",
     "If your browser blocks or disables WebRTC (real-time communication for the web), you will not be able to play with your friend. Try a different browser.":
@@ -5560,7 +5614,7 @@ export const localization = {
     Today: "Hoje",
     "Traps hit": "Armadilhas acertadas",
     "Hints used": "Dicas usadas",
-    "Achievements": "Conquistas",
+    Achievements: "Conquistas",
     "Achievement unlocked": "Conquista desbloqueada",
     "Day streak (current / best)": "Sequência de dias (atual / melhor)",
     "Win streak (current / best)": "Sequência de vitórias (atual / melhor)",
@@ -5608,6 +5662,15 @@ export const localization = {
     Player: "Jogador",
     Mode: "Modo",
     "Your best score is": "Sua melhor pontuação é",
+    "Daily challenge": "Desafio diário",
+    Challenge: "Desafio",
+    "Daily challenge: the same countries for every player, standard settings, one attempt per day and a separate leaderboard.":
+      "Desafio diário: os mesmos países para todos os jogadores, configurações padrão, uma tentativa por dia e uma classificação separada.",
+    "You have already played today's Daily challenge.":
+      "Você já jogou o desafio diário de hoje.",
+    "Next challenge in": "Próximo desafio em",
+    "daily challenge rules description":
+      "O desafio diário é um jogo especial por dia contra o computador. Todos os jogadores recebem os mesmos países: as alianças e armadilhas do computador, as suas próprias alianças e armadilhas e os países bônus são iguais para todos, e as configurações são fixas (países independentes, 60 segundos por tentativa, todas as dicas, 10 países bônus, dificuldade normal), para que os resultados possam ser comparados de forma justa. Para jogar, inicie um jogo contra o computador e clique em ‘{button}’ na janela de seleção de países. Você tem uma tentativa por dia: ela é usada quando você pressiona Jogar, e um novo desafio aparece todos os dias à meia-noite UTC. Publique o seu resultado para ver a sua posição no quadro separado ‘{tab}’ da classificação.",
     "Posted to the leaderboard!": "Publicado no ranking!",
     "Leaderboard is unavailable. Try again later.":
       "O ranking está indisponível. Tente novamente mais tarde.",
@@ -6216,7 +6279,7 @@ export const localization = {
     Today: "Oggi",
     "Traps hit": "Trappole colpite",
     "Hints used": "Indizi usati",
-    "Achievements": "Obiettivi",
+    Achievements: "Obiettivi",
     "Achievement unlocked": "Obiettivo sbloccato",
     "Day streak (current / best)": "Serie di giorni (attuale / migliore)",
     "Win streak (current / best)": "Serie di vittorie (attuale / migliore)",
@@ -6264,6 +6327,15 @@ export const localization = {
     Player: "Giocatore",
     Mode: "Modalità",
     "Your best score is": "Il tuo miglior punteggio è",
+    "Daily challenge": "Sfida del giorno",
+    Challenge: "Sfida",
+    "Daily challenge: the same countries for every player, standard settings, one attempt per day and a separate leaderboard.":
+      "Sfida del giorno: gli stessi paesi per tutti i giocatori, impostazioni standard, un tentativo al giorno e una classifica separata.",
+    "You have already played today's Daily challenge.":
+      "Hai già giocato la sfida di oggi.",
+    "Next challenge in": "Prossima sfida tra",
+    "daily challenge rules description":
+      "La sfida del giorno è una partita speciale al giorno contro il computer. Tutti i giocatori ricevono gli stessi paesi: le alleanze e le trappole del computer, le tue alleanze e trappole e i paesi bonus sono uguali per tutti, e le impostazioni sono fisse (paesi indipendenti, 60 secondi per tentativo, tutti i suggerimenti, 10 paesi bonus, difficoltà normale), così i risultati si possono confrontare in modo equo. Per giocare, avvia una partita contro il computer e fai clic su ‘{button}’ nella finestra di selezione dei paesi. Hai un tentativo al giorno: viene usato quando premi Gioca, e ogni giorno a mezzanotte UTC compare una nuova sfida. Pubblica il tuo risultato per vedere la tua posizione nella tabella separata ‘{tab}’ della classifica.",
     "Posted to the leaderboard!": "Pubblicato in classifica!",
     "Leaderboard is unavailable. Try again later.":
       "La classifica non è disponibile. Riprova più tardi.",
@@ -6450,8 +6522,8 @@ export const localization = {
     "To play with your friend, you need to select the game mode with a friend on the main page, create a game room and a link to the game for your friend and send it to him. Follow the connection status of your friend at the top of the screen after starting the game. There is also the possibility of communicating with your friend via chat at the bottom of the screen: you can greet him, wish him a good game or give yourself hints about your countries and alliances of countries (chat may be hidden by the bottom browser bar, so open it full screen or hide this bar).":
       "Per giocare con un amico, devi selezionare la modalità di gioco con un amico nella pagina principale, creare una stanza di gioco e un collegamento al gioco per il tuo amico, quindi inviarglielo. Segui lo stato di connessione del tuo amico nella parte superiore dello schermo dopo aver avviato la partita. C'è anche la possibilità di comunicare con il tuo amico tramite chat nella parte inferiore dello schermo: puoi salutarlo, augurargli una buona partita o darti suggerimenti sui tuoi paesi e sulle alleanze tra paesi (la chat potrebbe essere nascosta dalla barra inferiore del browser, quindi aprila a schermo intero o nascondi questa barra).",
     "Play With A Friend Mode": "Modalità Gioca con un amico",
-    "The leaderboard shows the best players of the game on three boards: ‘{day}’ starts over every day at midnight UTC, ‘{week}’ starts over every Monday so everyone gets a fresh chance to reach the top, and ‘{all}’ keeps the best score of every player. To post your result, finish a game and click ‘{button}’ in the Game Result window: enter a nickname, choose your country, and your flag will appear next to your score. Your best score is kept, so a weaker game never lowers it, and you can open the leaderboard at any time with the trophy button. Post your result, challenge players from all over the world and become the Countries Guesser leader!":
-      "La classifica mostra i migliori giocatori del gioco su tre tabelle: «{day}» riparte da zero ogni giorno a mezzanotte UTC, «{week}» riparte da zero ogni lunedì, così tutti hanno una nuova possibilità di arrivare in cima, e «{all}» conserva il miglior punteggio di ogni giocatore. Per pubblicare il tuo risultato, termina una partita e clicca su «{button}» nella finestra dei risultati: inserisci un soprannome, scegli il tuo paese e la tua bandiera apparirà accanto al tuo punteggio. Il tuo miglior punteggio viene conservato, quindi una partita più debole non lo abbassa mai, e puoi aprire la classifica in qualsiasi momento con il pulsante a forma di trofeo. Pubblica il tuo risultato, sfida giocatori da tutto il mondo e diventa il leader di Countries Guesser!",
+    "The leaderboard shows the best players of the game on four boards: ‘{day}’ starts over every day at midnight UTC, ‘{week}’ starts over every Monday so everyone gets a fresh chance to reach the top, ‘{all}’ keeps the best score of every player, and ‘{challenge}’ holds the results of the Daily challenge, one result per player per day. To post your result, finish a game and click ‘{button}’ in the Game Result window: enter a nickname, choose your country, and your flag will appear next to your score. Your best score is kept, so a weaker game never lowers it, and you can open the leaderboard at any time with the trophy button. Post your result, challenge players from all over the world and become the Countries Guesser leader!":
+      "La classifica mostra i migliori giocatori del gioco su quattro tabelle: «{day}» riparte da zero ogni giorno a mezzanotte UTC, «{week}» riparte da zero ogni lunedì, così tutti hanno una nuova possibilità di arrivare in cima, «{all}» conserva il miglior punteggio di ogni giocatore, e «{challenge}» raccoglie i risultati della sfida del giorno, un risultato per giocatore al giorno. Per pubblicare il tuo risultato, termina una partita e clicca su «{button}» nella finestra dei risultati: inserisci un soprannome, scegli il tuo paese e la tua bandiera apparirà accanto al tuo punteggio. Il tuo miglior punteggio viene conservato, quindi una partita più debole non lo abbassa mai, e puoi aprire la classifica in qualsiasi momento con il pulsante a forma di trofeo. Pubblica il tuo risultato, sfida giocatori da tutto il mondo e diventa il leader di Countries Guesser!",
     "If a player guesses an alliance of countries that contains four countries, he gets 15 points, three countries - 25 points, two countries - 35 points, one country - 50 points. When falling into an opponent's trap country, the player loses 10 points the first time, 20 points the second time, 30 points the third time and 50 points the fourth time. At the end of the game, the player gets an additional 10 points for each alliance of countries that was not guessed by the opponent.":
       "Se un giocatore indovina un'alleanza di paesi che contiene quattro paesi, ottiene 15 punti, tre paesi - 25 punti, due paesi - 35 punti, un paese - 50 punti. Quando cade nella trappola di un paese avversario, il giocatore perde 10 punti la prima volta, 20 punti la seconda volta, 30 punti la terza volta e 50 punti la quarta volta. Alla fine della partita, il giocatore ottiene altri 10 punti per ogni alleanza di paesi che non è stata indovinata dall'avversario.",
     Score: "Punteggio",

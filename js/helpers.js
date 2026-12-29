@@ -3,6 +3,7 @@ import { COUNTRIES_GEO } from "./data/countries.geo.js";
 import { COUNTRY_BOUNDS } from "./data/countriesBounds.js";
 import * as model from "./model.js";
 import { UNSPLASH_DATA } from "./config.js";
+import { random } from "./rng.js";
 
 export const sortData = function (data, direction = "asc") {
   data.sort((a, b) => {
@@ -19,10 +20,11 @@ export const sortData = function (data, direction = "asc") {
 export const getRandomInt = function (
   min = 0,
   max = model.worldCountries.countries.length - 1,
+  stream = "main",
 ) {
   min = Math.ceil(min);
   max = Math.floor(max);
-  return Math.floor(Math.random() * (max - min + 1)) + min;
+  return Math.floor(random(stream) * (max - min + 1)) + min;
 };
 
 export const showGameCountryAllianceGuessedWindow = function () {

@@ -126,8 +126,9 @@ const renderCard = async function (data) {
   );
 
   ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
-  const mode =
-    data.mode === "friend"
+  const mode = data.daily
+    ? `📅 ${t("Daily challenge")}`
+    : data.mode === "friend"
       ? t("Play With A Friend Mode")
       : t("Play With An AI");
   fitText(ctx, mode, SIZE - 200, 32, "normal");

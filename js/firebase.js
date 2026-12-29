@@ -37,7 +37,8 @@ const utcDayKey = function (date = new Date()) {
   return date.toISOString().slice(0, 10);
 };
 
-const leaderboardPath = (period) => {
+const leaderboardPath = (period, challengeDay = utcDayKey()) => {
+  if (period === "challenge") return `daily-challenge/${challengeDay}`;
   if (period === "day") return `leaderboard-daily/${utcDayKey()}`;
   if (period === "week") return `leaderboard-weekly/${isoWeekKey()}`;
   return "leaderboard";
@@ -297,7 +298,7 @@ export class Firebase {
     return snapshot.exists() ? { uid, ...snapshot.val() } : null;
   }
 
-  async postLeaderboardScore({ nickname, score, mode, country }) {
+  async postLeaderboardScore({ nickname, score, mode, country, challengeDay }) {
     const uid = await this.prepareLeaderboard();
     const entry = {
       nickname,
@@ -308,11 +309,24 @@ export class Firebase {
     };
     let posted = false;
     let bestScore = score;
+    if (challengeDay) {
+      const challengeRef = ref(
+        this.db,
+        `${leaderboardPath("challenge", challengeDay)}/${uid}`,
+      );
+      const existing = await get(challengeRef);
+      if (existing.exists()) {
+        bestScore = existing.val().score;
+      } else {
+        await set(challengeRef, entry);
+        posted = true;
+      }
+    }
     for (const period of ["all", "week", "day"]) {
       const entryRef = ref(this.db, `${leaderboardPath(period)}/${uid}`);
       const existing = await get(entryRef);
       if (existing.exists() && existing.val().score > score) {
-        bestScore = existing.val().score;
+        if (!challengeDay) bestScore = existing.val().score;
         continue;
       }
       await set(entryRef, entry);

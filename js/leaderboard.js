@@ -297,6 +297,11 @@ const renderPostDialog = function () {
   const modeTitle = document.createElement("strong");
   modeTitle.textContent = `${translate("Opponent")}: `;
   modeLine.replaceChildren(modeTitle, createOpponentBadge(pendingResult.mode));
+  if (pendingResult.challengeDay) {
+    const challenge = document.createElement("div");
+    challenge.textContent = `📅 ${translate("Daily challenge")}`;
+    modeLine.appendChild(challenge);
+  }
   getElementById("leaderboardNicknameLabel").textContent =
     translate("Nickname");
   const input = getElementById("leaderboardNicknameInput");
@@ -323,6 +328,7 @@ const submitResult = async function () {
       score: pendingResult.score,
       mode: pendingResult.mode,
       country,
+      challengeDay: pendingResult.challengeDay,
     });
     localStorage.setItem(NICKNAME_KEY, nickname);
     localStorage.setItem(COUNTRY_KEY, country);
@@ -331,6 +337,7 @@ const submitResult = async function () {
         "leaderboardPostStatus",
         translate("Posted to the leaderboard!"),
       );
+      if (pendingResult.challengeDay) boardPeriod = "challenge";
       nextAfterPost = openLeaderboard;
       hideModalWindow("leaderboardPostModal");
       if (window.gtag) gtag("event", "post_leaderboard_result");
@@ -419,7 +426,7 @@ const dayWord = function (count) {
   return translate(key) || translate("day other");
 };
 
-const timeUntilDayReset = function () {
+export const timeUntilDayReset = function () {
   const now = new Date();
   const nextDay = Date.UTC(
     now.getUTCFullYear(),
@@ -431,7 +438,7 @@ const timeUntilDayReset = function () {
 };
 
 const resetLabel = function () {
-  if (boardPeriod === "day")
+  if (boardPeriod === "day" || boardPeriod === "challenge")
     return `${translate("Resets in")} ${timeUntilDayReset()}`;
   if (boardPeriod === "week")
     return `${translate("Resets in")} ${daysUntilWeekReset()} ${dayWord(daysUntilWeekReset())}`;
@@ -443,7 +450,10 @@ const renderTabs = function () {
     day: "leaderboardTabDay",
     week: "leaderboardTabWeek",
     all: "leaderboardTabAll",
+    challenge: "leaderboardTabChallenge",
   };
+  getElementById(tabs.challenge).textContent = `📅 ${translate("Challenge")}`;
+  getElementById(tabs.challenge).title = translate("Daily challenge");
   getElementById(tabs.day).textContent = translate("Today");
   getElementById(tabs.week).textContent = translate("This week");
   getElementById(tabs.all).textContent = translate("All time");
@@ -485,11 +495,11 @@ export const openLeaderboard = function () {
   return loadBoard();
 };
 
-export const setPendingResult = function ({ score, mode }) {
+export const setPendingResult = function ({ score, mode, challengeDay }) {
   const safeScore = Number.isFinite(score)
     ? Math.min(MAX_SCORE, Math.max(0, Math.round(score)))
     : 0;
-  pendingResult = { score: safeScore, mode };
+  pendingResult = { score: safeScore, mode, challengeDay };
 };
 
 export const openLeaderboardOver = function (modalId) {
@@ -521,6 +531,7 @@ export const initLeaderboard = function (firebaseGetter) {
     ["leaderboardTabDay", "day"],
     ["leaderboardTabWeek", "week"],
     ["leaderboardTabAll", "all"],
+    ["leaderboardTabChallenge", "challenge"],
   ].forEach(([id, period]) =>
     getElementById(id).addEventListener("click", () => {
       boardPeriod = period;

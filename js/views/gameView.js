@@ -6,6 +6,13 @@ import { PlayMap } from "../playMap.js";
 import { showModalWindow, hideModalWindow } from "../helpers.js";
 import * as model from "../model.js";
 import { localization } from "../localization/ua.js";
+import { setRandomSeed } from "../rng.js";
+import {
+  DAILY_SETTINGS,
+  dailyKey,
+  getDailyAttempt,
+} from "../dailyChallenge.js";
+import { timeUntilDayReset } from "../leaderboard.js";
 class gameView {
   _parentElement = document.querySelector("#countriesBattleGamePlay");
   _gameMessageField = document.querySelector(".countries-battle-game-message");
@@ -45,6 +52,7 @@ class gameView {
   _gameRulesListenerAdded = false;
   _backButtonListenerAdded = false;
   _randomButtonListenerAdded = false;
+  _dailyButtonListenerAdded = false;
   _gameConfiguration;
   _playMap;
   _playerOne;
@@ -53,6 +61,7 @@ class gameView {
   _firebase;
 
   initGameView(firebase) {
+    setRandomSeed(null);
     this._gameConfiguration = new GameConfig("default");
     this._playMap = new PlayMap(
       "playMap",
@@ -249,7 +258,76 @@ class gameView {
       );
       this._randomButtonListenerAdded = true;
     }
+    this.renderDailyChallenge();
+    if (!this._dailyButtonListenerAdded) {
+      document
+        .getElementById("gameCountryAllianceInitialSelectionDailyButton")
+        .addEventListener(
+          "click",
+          async function () {
+            if (getDailyAttempt()) {
+              this.renderDailyChallenge();
+              return;
+            }
+            this.startDailyChallenge();
+            await new Promise((resolve) => setTimeout(resolve, 300));
+            hideModalWindow("gameCountryAllianceInitialSelectionModal");
+          }.bind(this),
+        );
+      this._dailyButtonListenerAdded = true;
+    }
     showModalWindow("gameCountryAllianceInitialSelectionModal");
+  }
+
+  renderDailyChallenge() {
+    const dictionary = localization[model.worldCountries.language];
+    const container = document.getElementById(
+      "gameCountryAllianceInitialSelectionDailyContainer",
+    );
+    const hint = document.getElementById(
+      "gameCountryAllianceInitialSelectionDailyHint",
+    );
+    const button = document.getElementById(
+      "gameCountryAllianceInitialSelectionDailyButton",
+    );
+    const available = this._gameConfiguration.gameMode === "computer";
+    container.classList.toggle("not-displayed", !available);
+    button.classList.toggle("not-displayed", !available);
+    if (!available) return;
+    const attempt = getDailyAttempt();
+    button.disabled = !!attempt;
+    button.textContent = "📅 " + dictionary["Daily challenge"];
+    if (!attempt) {
+      hint.textContent =
+        dictionary[
+          "Daily challenge: the same countries for every player, standard settings, one attempt per day and a separate leaderboard."
+        ];
+      return;
+    }
+    const result = attempt.finished
+      ? ` ${dictionary["Score"]}: ${attempt.score}.`
+      : "";
+    hint.textContent = `${dictionary["You have already played today's Daily challenge."]}${result} ${dictionary["Next challenge in"]} ${timeUntilDayReset()}.`;
+  }
+
+  startDailyChallenge() {
+    const day = dailyKey();
+    Object.assign(this._gameConfiguration, DAILY_SETTINGS, { daily: day });
+    this._playMap.countriesNumber = model.worldCountries.countries.filter(
+      (country) => country.independent,
+    ).length;
+    setRandomSeed(day);
+    this._playerTwo.initData();
+    this._playMap.reandomCountriesSelection();
+    document.getElementById("clean-user-countries-selection").style.display =
+      "none";
+    document.getElementById("undo-user-countries-selection").style.display =
+      "none";
+    this._playerOne.gameMessageField.textContent = `📅 ${
+      localization[model.worldCountries.language]["Daily challenge"]
+    }. ${
+      localization[model.worldCountries.language]["Press 'Play' to start game!"]
+    }`;
   }
 
   hideGame() {

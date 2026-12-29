@@ -20,6 +20,7 @@ import {
 } from "./helpers.js";
 import { receiveChat } from "./chat.js";
 import * as model from "./model.js";
+import { random, shuffle } from "./rng.js";
 import {
   TEMPERATURES,
   getTemperature,
@@ -805,7 +806,7 @@ export class Player {
   }
 
   getRandomHintType() {
-    let randomHintIndex = getRandomInt(0, this.hintTypes.size - 1);
+    let randomHintIndex = getRandomInt(0, this.hintTypes.size - 1, "hints");
     let hintType = Array.from(this.hintTypes)[randomHintIndex];
     this.hintTypes.delete(hintType);
     return hintType;
@@ -982,6 +983,7 @@ export class Player {
         let randomCountryIndex = getRandomInt(
           0,
           selectedCountryCodes.length - 1,
+          "hints",
         );
         let countryCode = selectedCountryCodes[randomCountryIndex];
         const country = this.opponentPlayer.countries[countryCode];
@@ -997,6 +999,7 @@ export class Player {
           const randomCountryCapitalIndex = getRandomInt(
             0,
             hasCapital.length - 1,
+            "hints",
           );
           const countryCapitalCode = hasCapital[randomCountryCapitalIndex];
           const countryCapital =
@@ -1008,6 +1011,7 @@ export class Player {
           const randomCountrySubregionIndex = getRandomInt(
             0,
             hasSubregion.length - 1,
+            "hints",
           );
           const countrySubregionCode =
             hasSubregion[randomCountrySubregionIndex];
@@ -1020,6 +1024,7 @@ export class Player {
           const randomCountryCoatOfArmsIndex = getRandomInt(
             0,
             hasCoatOfArms.length - 1,
+            "hints",
           );
           const countryCoatOfArmsCode =
             hasCoatOfArms[randomCountryCoatOfArmsIndex];
@@ -1032,6 +1037,7 @@ export class Player {
           const randomCountryPhotoIndex = getRandomInt(
             0,
             hasCountryPhoto.length - 1,
+            "hints",
           );
           const countryPhotoCode = hasCountryPhoto[randomCountryPhotoIndex];
           const countryPhoto = this.opponentPlayer.countries[countryPhotoCode];
@@ -1125,7 +1131,11 @@ export class Player {
       selectedCountryCodes.push(...notGuessedCountries);
     }
     if (selectedCountryCodes.length === 0) return;
-    let randomCountryIndex = getRandomInt(0, selectedCountryCodes.length - 1);
+    let randomCountryIndex = getRandomInt(
+      0,
+      selectedCountryCodes.length - 1,
+      "hints",
+    );
     let countryCode = selectedCountryCodes[randomCountryIndex];
     const country = this.opponentPlayer.countries[countryCode];
     this.hintIssuedAt[countryCode] = this.guessCount;
@@ -1997,7 +2007,7 @@ export class Player {
         viableCodes.has(country.cca2),
       );
       const candidates = viableCountries.length ? viableCountries : countries;
-      const countryIndex = getRandomInt(0, candidates.length - 1);
+      const countryIndex = getRandomInt(0, candidates.length - 1, "computer");
       return candidates[countryIndex].cca2;
     }
   }
@@ -2085,7 +2095,7 @@ export class Player {
     const chance =
       COMPUTER_HOT_COLD_CHANCE_BY_DIFFICULTY[difficulty] ??
       COMPUTER_HOT_COLD_CHANCE_BY_DIFFICULTY.normal;
-    return Math.random() <= chance;
+    return random("computer") <= chance;
   }
 
   pickComputerRandomCountryCode(useHotColdHints = false) {
@@ -2103,7 +2113,8 @@ export class Player {
         viableCodes,
       );
     }
-    const countryCode = viableCodes[getRandomInt(0, viableCodes.length - 1)];
+    const countryCode =
+      viableCodes[getRandomInt(0, viableCodes.length - 1, "computer")];
     this.opponentPlayer.alreadyGuessedCountryCodes.push(countryCode);
     const countryIndex = this.opponentPlayer.countryCodes.indexOf(countryCode);
     if (countryIndex >= 0)
@@ -2242,7 +2253,11 @@ export class Player {
         }`;
         await this.sleep(500);
         if (this.countriesToGuess.length !== 0) {
-          countryIndex = getRandomInt(0, this.countriesToGuess.length - 1);
+          countryIndex = getRandomInt(
+            0,
+            this.countriesToGuess.length - 1,
+            "computer",
+          );
           countryCode = this.countriesToGuess[countryIndex];
           this.countriesToGuess.splice(countryIndex, 1);
           const countryToDeleteIndex =
@@ -2251,7 +2266,11 @@ export class Player {
             this.opponentPlayer.countryCodes.splice(countryToDeleteIndex, 1);
           this.opponentPlayer.alreadyGuessedCountryCodes.push(countryCode);
         } else if (this.countriesToGuessNext.length !== 0) {
-          countryIndex = getRandomInt(0, this.countriesToGuessNext.length - 1);
+          countryIndex = getRandomInt(
+            0,
+            this.countriesToGuessNext.length - 1,
+            "computer",
+          );
           countryCode = this.countriesToGuessNext[countryIndex];
           this.countriesToGuessNext.splice(countryIndex, 1);
           const countryToDeleteIndex =
@@ -4312,7 +4331,7 @@ export class Player {
           playSfx("fail");
           this.playerAttemptToGuess = true;
           this.opponentPlayer.playerAttemptToGuess = false;
-          const hotColdChance = Math.random();
+          const hotColdChance = random(`hotcold-${this.playerType}`);
           const hotColdHint = this.getHotColdHint(countryCode);
           const difficulty = this.gameConfiguration?.difficulty ?? "normal";
           const chance =
@@ -4572,13 +4591,21 @@ export class Player {
           }
         })
         .filter((code) => code !== undefined);
-      neighbors.sort(() => Math.random() - 0.5);
+      shuffle(neighbors, "setup");
       neighbors.forEach(dfs);
     }
-    let randomCountryIndex = getRandomInt(0, countriesCodeList.length - 1);
+    let randomCountryIndex = getRandomInt(
+      0,
+      countriesCodeList.length - 1,
+      "setup",
+    );
     let countryCode = countriesCodeList[randomCountryIndex];
     while (!this.isEnoughCountryNeighbours(countryCode, numberOfCountries)) {
-      randomCountryIndex = getRandomInt(0, countriesCodeList.length - 1);
+      randomCountryIndex = getRandomInt(
+        0,
+        countriesCodeList.length - 1,
+        "setup",
+      );
       countryCode = countriesCodeList[randomCountryIndex];
     }
     dfs(countryCode);
@@ -4634,15 +4661,18 @@ export class Player {
   }
 
   selectRandomTrapCountry() {
-    const candidates = Object.values(this.countriesCodeMapping).filter(
-      (code) =>
-        code !== "RU" &&
-        !this.selectedCountryCodes.has(code) &&
-        !this.selectedCountryTrapCodes.has(code) &&
-        !this.selectedTrapNeighboursCodes.has(code),
-    );
+    const candidates = Object.values(this.countriesCodeMapping)
+      .filter(
+        (code) =>
+          code !== "RU" &&
+          !this.selectedCountryCodes.has(code) &&
+          !this.selectedCountryTrapCodes.has(code) &&
+          !this.selectedTrapNeighboursCodes.has(code),
+      )
+      .sort();
     if (candidates.length === 0) return;
-    const trapCode = candidates[getRandomInt(0, candidates.length - 1)];
+    const trapCode =
+      candidates[getRandomInt(0, candidates.length - 1, "setup")];
     this.selectedCountryTrapCodes.add(trapCode);
     this.getBorderCodes(trapCode).forEach((borderCode) => {
       this.selectedTrapNeighboursCodes.add(borderCode);
@@ -4698,7 +4728,7 @@ export class Player {
   }
 
   selectRandomCountries() {
-    const countriesCodeList = Object.values(this.countriesCodeMapping);
+    const countriesCodeList = Object.values(this.countriesCodeMapping).sort();
     if (this.gameConfiguration.type === "default") {
       const firstFourCountryUnion = this.selectRandomCountryUnion(
         countriesCodeList,

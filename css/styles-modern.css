@@ -1421,6 +1421,26 @@ button.btn-danger.delete-game-room:hover:not(:disabled) {
   transform: translateY(-1px) !important;
 }
 
+#gameCountryAllianceInitialSelectionDailyButton {
+  background: linear-gradient(135deg, var(--cg-green), #059669) !important;
+  border: none !important;
+  color: #ffffff !important;
+  font-family: var(--bs-body-font-family) !important;
+  font-weight: 600 !important;
+  font-size: 0.82rem !important;
+  border-radius: 9px !important;
+  padding: 0.4rem 0.9rem !important;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3) !important;
+  transition: all var(--cg-transition) !important;
+}
+#gameCountryAllianceInitialSelectionDailyButton:hover:not(:disabled) {
+  transform: translateY(-1px) !important;
+}
+#gameCountryAllianceInitialSelectionDailyButton:disabled {
+  opacity: 0.55 !important;
+  cursor: default !important;
+}
+
 /* ─── Game Result modal specifics ──────────────────────────────────────────── */
 #gameResultHeading {
   font-family: "Poppins", sans-serif !important;
@@ -1465,6 +1485,7 @@ button.btn-danger.delete-game-room:hover:not(:disabled) {
 .game-rules-score-heading,
 .game-rules-with-friend-heading,
 .game-rules-leaderboard-heading,
+.game-rules-daily-heading,
 .game-rules-important {
   font-family: "Poppins", sans-serif !important;
   font-weight: 700 !important;
@@ -1946,7 +1967,7 @@ video {
   padding: 8px 16px;
   border-radius: 12px;
   background: linear-gradient(135deg, #12213b, #1c2f50);
-  border: 1px solid #f59e0b;
+  border: 2px solid #f59e0b;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   color: #ffffff;
   text-align: left;
