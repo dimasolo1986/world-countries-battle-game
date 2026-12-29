@@ -105,15 +105,36 @@ The chat may be hidden by the bottom browser bar, so open the game full screen o
 
 ## 🏆 Leaderboard
 
-The leaderboard shows the best players of the game on three boards:
+The leaderboard shows the best players of the game on four boards:
 
 - **Today** starts over every day at midnight UTC.
 - **This week** starts over every Monday, so everyone gets a fresh chance to reach the top.
 - **All time** keeps the best score of every player.
+- **Challenge** holds the results of the Daily challenge, one result per player per day.
 
 To post your result, finish a game and click "Post Result" in the Game Result window: enter a nickname and choose your
 country, and your flag will appear next to your score. Your best score is kept, so a weaker game never lowers it. Open
 the leaderboard at any time with the trophy button.
+
+## 📅 Daily Challenge
+
+The Daily challenge is one special game per day against the computer. Every player gets the same countries: the
+computer's alliances and traps, your own alliances and traps and the bonus countries are the same for everyone, so the
+results can be compared fairly.
+
+The settings are fixed:
+
+| Setting         | Value                 |
+| --------------- | --------------------- |
+| Countries       | Independent countries |
+| Time per guess  | 60 seconds            |
+| Hints           | All hints             |
+| Bonus countries | 10                    |
+| Difficulty      | Normal                |
+
+To play, start a game against the computer and click "Daily challenge" in the Countries Selection window. You have one
+attempt per day: it is used when you press Play, and a new challenge appears every day at midnight UTC. Post your result
+to see your place on the separate **Challenge** board of the leaderboard.
 
 ## 📊 Stats
 
